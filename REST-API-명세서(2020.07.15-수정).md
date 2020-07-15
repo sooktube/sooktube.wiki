@@ -65,7 +65,7 @@ _(존재하면 TRY AGAIN, 존재하지 않으면 OK String으로 리턴)_
 
 로그인 시 발급받은 jwt 토큰을 헤더에 실어 보내면 현재 로그인한 사용자의 userID 리턴
 
-arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 방법 -> Header name:authorization / Header Value: Bearer {발급받은 헤더}
+arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 방법 -> Header name:authorization / Header Value: Bearer {발급받은 토큰}
 
 #
 * **현재 로그인한 사용자 닉네임(별명, username) 리턴**
@@ -74,5 +74,5 @@ arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 �
 
 로그인 시 발급받은 jwt 토큰을 헤더에 실어 보내면 현재 로그인한 사용자의 username 리턴
 
-arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 방법 -> Header name:authorization / Header Value: Bearer {발급받은 헤더}
+arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 방법 -> Header name:authorization / Header Value: Bearer {발급받은 토큰}
 
