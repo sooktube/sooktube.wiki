@@ -76,3 +76,15 @@ arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 �
 
 arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 방법 -> Header name:authorization / Header Value: Bearer {발급받은 토큰}
 
+
+# HATE(신고)
+
+* **재생목록 신고**
+
+`[POST]/api/report/videolist`
+
+현재 로그인한 사용자의 userID, 사용자가 선택한 재생목록의 listID를 받아 신고 정보 DB에 입력
+DB의 HATE 테이블에는 listID-userID가 같은 경우 입력 불가능
+
+
+
