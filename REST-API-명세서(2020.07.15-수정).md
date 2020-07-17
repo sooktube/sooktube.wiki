@@ -85,7 +85,10 @@ arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 �
 
 현재 로그인한 사용자의 userID, 사용자가 선택한 재생목록의 listID를 받아 신고 정보 DB에 입력
 
-DB의 HATE 테이블에는 listID-userID가 같은 경우 입력 불가능
+**(listID,userID)는 HATE 테이블의 unique index이므로 같은 내용의 (listID,userID)는 DB에 삽입 불가능**
+
+arc/postman으로 API 결과 확인할 경우 -> **body content type: application/x-www-form-urlencoded**
+
 
 
 
