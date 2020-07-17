@@ -50,6 +50,7 @@
    * hateID(**PK**): 신고 테이블 아이디 `int auto_increment`
    * listID: 재생목록 아이디(**FK**) `references videoList(listID)`
    * userID: 신고자 아이디(**FK**) `references user(userID)`
+   * **(listID,userID)는 HATE 테이블의 unique index이므로 같은 내용의 (listID,userID)는 DB에 삽입 불가능**
 
 
    
