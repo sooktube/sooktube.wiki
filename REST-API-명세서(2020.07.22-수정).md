@@ -117,6 +117,21 @@ postman에서 확인할 경우: [PUT] 및 URL 입력 후 body -> binary 선택 �
 
 response status가 200OK이면 버킷에 업로드 완료
 
+#
+
+* **Google Cloud Storage에 저장되어 있는 영상 링크 생성**
+
+`[POST]/api/video/getVideo`
+
+{
+  "bucketName": "soktube.appspot.com",
+  "uploadFileName": "vTest1.mp4"
+}
+
+과 같이 버킷 이름, 가져올 파일명(버킷에 저장되어 있는 파일 이름)을 POST요청
+
+결과: https://storage.googleapis.com/soktube.appspot.com/~과 같은 url 생성 -> 해당 url로 업로드되어 있는 객체(동영상) 접근 가능
+
 
 
 
