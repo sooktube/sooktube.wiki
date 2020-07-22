@@ -90,5 +90,33 @@ arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 �
 arc/postman으로 API 결과 확인할 경우 -> **body content type: application/x-www-form-urlencoded**
 
 
+# VIDEO
+
+* **비디오 업로드를 위한 사용자별 URL 만들기**
+
+`[POST]/api/upload`
+
+{
+  "bucketName": "soktube.appspot.com",
+  "uploadFileName": "vTest1.mp4"
+}
+
+과 같이 버킷 이름, 업로드할 파일 이름을 POST
+
+**저장되는 비디오는 .mp4 형태로 저장됨**
+
+`[POST]/api/upload` 후 생성한 URL(ex. https://storage.googleapis.com/soktube.appspot.com/~)로 버킷에 비디오 업로드 가능(URL은 15분간 유효)
+
+#
+
+* **Google Cloud Storage 버킷에 비디오 업로드**
+
+`[PUT]{/api/upload에서 받은 URL}`
+
+postman에서 확인할 경우: [PUT] 및 URL 입력 후 body -> binary 선택 및 원하는 동영상 파일 선택 -> send
+
+response status가 200OK이면 버킷에 업로드 완료
+
+
 
 
