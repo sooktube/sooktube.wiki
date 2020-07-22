@@ -94,7 +94,7 @@ arc/postman으로 API 결과 확인할 경우 -> **body content type: applicatio
 
 * **비디오 업로드를 위한 사용자별 URL 만들기**
 
-`[POST]/api/upload`
+`[POST]/api/video/upload`
 
 {
   "bucketName": "soktube.appspot.com",
@@ -105,13 +105,13 @@ arc/postman으로 API 결과 확인할 경우 -> **body content type: applicatio
 
 **저장되는 비디오는 .mp4 형태로 저장됨**
 
-`[POST]/api/upload` 후 생성한 URL(ex. https://storage.googleapis.com/soktube.appspot.com/~)로 버킷에 비디오 업로드 가능(URL은 15분간 유효)
+`[POST]/api/video/upload` 후 생성한 URL(ex. https://storage.googleapis.com/soktube.appspot.com/~)로 버킷에 비디오 업로드 가능(URL은 15분간 유효)
 
 #
 
 * **Google Cloud Storage 버킷에 비디오 업로드**
 
-`[PUT]{/api/upload에서 받은 URL}`
+`[PUT]{/api/video/upload에서 받은 URL}`
 
 postman에서 확인할 경우: [PUT] 및 URL 입력 후 body -> binary 선택 및 원하는 동영상 파일 선택 -> send
 
