@@ -114,7 +114,7 @@ _**-> String 배열(res[2])로 리턴: res[0]: 버킷에 저장된 파일 이름
 
 * **Google Cloud Storage 버킷에 비디오 업로드**
 
-`[PUT]{/api/video/upload에서 받은 URL}`
+`[PUT]{/api/video/createURL에서 받은 URL}`
 
 postman에서 확인할 경우: [PUT] 및 URL 입력 후 body -> binary 선택 및 원하는 동영상 파일 선택 -> send
 
