@@ -99,12 +99,14 @@ arc/postman으로 API 결과 확인할 경우 -> **body content type: applicatio
 {
   "bucketName": "soktube.appspot.com",
   "uploadFileName": "vTest1.mp4",
-"userID": "hj@sm.ac.kr"
+  "username": "hj"
 }
 
-과 같이 버킷 이름, 업로드할 파일 이름을 POST
+과 같이 버킷 이름, 업로드할 파일 이름, 현재 로그인한 사용자 이름(username)을 POST
 
 **저장되는 비디오는 .mp4 형태로 저장됨**
+
+**버킷에 저장된 파일 이름은 "username+업로드한 시간+사용자가 선택한 파일 이름(uploadFileName).mp4"으로 저장됨**
 
 `[POST]/api/video/createURL` 후 생성한 URL(ex. https://storage.googleapis.com/soktube.appspot.com/~)로 버킷에 비디오 업로드 가능(URL은 15분간 유효)
 
