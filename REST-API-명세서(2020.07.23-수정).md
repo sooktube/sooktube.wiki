@@ -155,6 +155,22 @@ response status가 200OK이면 버킷에 업로드 완료
 
 **uploadFileName은 `[POST]/api/video/createURL`에서 리턴된 String 배열 중 첫번째 값**
 
+#
+
+* **VideoID별 영상 URL 불러오기**
+
+`[GET]/api/video/getVideobyID/{videoID}`
+
+ex. `/api/video/getVideobyID/3` -> videoID가 3인 영상 URL 리턴 
+
+
+* **username별 영상 URL 불러오기**
+
+`[GET]/api/video/getVideobyUser/{username}`
+
+각 username에 대한 영상 접근 URL을 List 형태로 리턴
+
+ex. /api/video/getVideobyUser/hj -> username이 hj인 사용자가 업로드한 모든 영상의 URL의 list를 리턴
 
 
 
