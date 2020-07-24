@@ -98,7 +98,8 @@ arc/postman으로 API 결과 확인할 경우 -> **body content type: applicatio
 
 {
   "bucketName": "soktube.appspot.com",
-  "uploadFileName": "vTest1.mp4"
+  "uploadFileName": "vTest1.mp4",
+"userID": "hj@sm.ac.kr"
 }
 
 과 같이 버킷 이름, 업로드할 파일 이름을 POST
