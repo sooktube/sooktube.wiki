@@ -102,9 +102,9 @@ arc/postman으로 API 결과 확인할 경우 -> **body content type: applicatio
   "username": "hj"
 }
 
-과 같이 버킷 이름, 업로드할 파일 이름, 현재 로그인한 사용자 이름(username)을 POST
+과 같이 버킷 이름, 업로드할 파일 이름, 현재 로그인한 사용자 이름(username)을 POST 
 
-**저장되는 비디오는 .mp4 형태로 저장됨**
+_**-> String 배열(res[2])로 리턴: res[0]: 버킷에 저장된 파일 이름, res[1]: 버킷 접근 URL**_
 
 **버킷에 저장된 파일 이름은 "username+업로드한 시간+사용자가 선택한 파일 이름(uploadFileName).mp4"으로 저장됨**
 
@@ -128,10 +128,12 @@ response status가 200OK이면 버킷에 업로드 완료
 
 {
   "bucketName": "soktube.appspot.com",
-  "uploadFileName": "vTest1.mp4"
+  "uploadFileName": " hj1595568648138vTest2.mp4"
 }
 
 과 같이 버킷 이름, 가져올 파일명(버킷에 저장되어 있는 파일 이름)을 POST요청
+
+**가져올 파일명(uplaodFileName)은 `[POST]/api/video/createURL`에서 리턴된 String 배열 중 첫번째 값**
 
 결과: https://storage.googleapis.com/soktube.appspot.com/~과 같은 url 생성 -> 해당 url로 업로드되어 있는 객체(동영상) 접근 가능
 
