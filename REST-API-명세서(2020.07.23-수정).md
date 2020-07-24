@@ -171,7 +171,7 @@ ex. `/api/video/getVideobyID/3` -> videoID가 3인 영상 URL 리턴
 
 각 username에 대한 영상 접근 URL을 List 형태로 리턴
 
-ex. /api/video/getVideobyUser/hj -> username이 hj인 사용자가 업로드한 모든 영상의 URL의 list를 리턴
+ex. `/api/video/getVideobyUser/hj` -> username이 hj인 사용자가 업로드한 모든 영상의 URL의 list를 리턴
 
 
 
