@@ -144,14 +144,16 @@ response status가 200OK이면 버킷에 업로드 완료
 `[POST]/api/video/upload`
 
 {
-  "videoID":"2",
   "videoTitle":"test",
   "videoDesc":"this is a test",
   "videoDate":"2020-07-23",
-  "userID":"hj"
+  "username":"hj",
+  "uploadFileName":"fileName"
 }
 
 와 같이 DB에 저장할 정보 POST요청
+
+**uploadFileName은 `[POST]/api/video/createURL`에서 리턴된 String 배열 중 첫번째 값**
 
 
 
