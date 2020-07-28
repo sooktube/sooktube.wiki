@@ -189,7 +189,7 @@ ex. `/api/video/getVideobyUser/hj` -> username이 hj인 사용자가 업로드�
 
 각 username별 영상 세부정보를 리스트 형태로 리턴
 
-ex. username이 hj인 사용자의 영상 세부정보 
+ex. username이 hj인 사용자의 영상 세부정보([GET]/api/video/desc/user/hj)
 
 -> [
     {
@@ -210,6 +210,22 @@ ex. username이 hj인 사용자의 영상 세부정보
         "uploadFileName": "null1595568548674vTest2.mp4",
         "videoPath": null
     }, ...]
+
+#
+
+* **videoID별 영상 세부정보 수정**
+
+`[PUT]api/video/update/{videoID}`
+
+각 videoID별 영상 세부정보 수정 -> videoTitle(제목), videoDesc(내용), videoDate(생성일->수정일)만 수정 가능
+
+#
+
+* **버킷에 올라가 있는 영상 자체를 수정할 경우**
+
+_DB의 VIDEO테이블의 uploadFileName컬럼에 저장되어 있는 파일 이름으로 새로운 영상 업로드 URL 생성(`[POST]/api/video/createURL`) 및 영상 업로드(`[PUT]{/api/video/createURL에서 받은 URL}`)를 수행하면 자동으로 새로운 영상 파일로 버킷에 업로드됨_
+
+**ex. 사용자 hj가 test.mp4라는 파일을 버킷에 올릴 경우, 버킷에 올라간 파일 이름은 hj3248281738.mp4이며, VIDEO테이블의 uploadFileName 컬럼에는 hj3248281738.mp4가 저장됨. 그 후, 사용자 hj가 영상을 수정하며 test.mp4 파일이 아닌 testvideo.mp4파일을 올릴 경우, 버킷에 올릴 파일 이름을 hj3248281738.mp4로 재지정 후 업로드하면 자동으로 영상 수정 가능**
 
 
 
