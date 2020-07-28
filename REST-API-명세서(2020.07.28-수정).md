@@ -175,6 +175,14 @@ ex. `/api/video/getVideobyUser/hj` -> username이 hj인 사용자가 업로드�
 
 #
 
+* **uploadFileName별 영상 URL 불러오기**
+
+`[GET]/api/video/getVideobyFile/{uploadFileName}`
+
+uploadFileName별 영상 접근 URL을 String으로 리턴
+
+#
+
 * **videoID별 영상 세부정보 불러오기**
 
 `[GET]/api/video/desc/{videoID}`
