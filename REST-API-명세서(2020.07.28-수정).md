@@ -173,6 +173,46 @@ ex. `/api/video/getVideobyID/3` -> videoID가 3인 영상 URL 리턴
 
 ex. `/api/video/getVideobyUser/hj` -> username이 hj인 사용자가 업로드한 모든 영상의 URL의 list를 리턴
 
+#
+
+* **videoID별 영상 세부정보 불러오기**
+
+`[GET]/api/video/desc/{videoID}`
+
+각 videoID별 영상 세부정보 리턴(제목, 이름 등. 유튜브 영상일 경우 videoPath에 링크 저장되어 있음)
+
+#
+
+* **username별 영상 세부정보 불러오기**
+
+`[GET]/api/video/desc/user/{username}`
+
+각 username별 영상 세부정보를 리스트 형태로 리턴
+
+ex. username이 hj인 사용자의 영상 세부정보 
+
+-> [
+    {
+        "videoID": 3,
+        "videoTitle": "test",
+        "videoDesc": "test video",
+        "videoDate": "2020-07-22T00:00:00.000+0000",
+        "username": "hj",
+        "uploadFileName": "vTest1.mp4",
+        "videoPath": null
+    },
+    {
+        "videoID": 4,
+        "videoTitle": "test",
+        "videoDesc": "test video",
+        "videoDate": "2020-07-22T00:00:00.000+0000",
+        "username": "hj",
+        "uploadFileName": "null1595568548674vTest2.mp4",
+        "videoPath": null
+    }, ...]
+
+
+
 
 
 
