@@ -239,6 +239,18 @@ DB에 저장되어 있는 videoID에 대한 영상 세부정보 삭제 및 버�
 
 삭제에 실패했을 경우: "cannot delete file from bucket." 리턴
 
+#
+
+* **uploadFileName별 영상 삭제**
+
+`[DELETE]/api/video/delete/fileName/{uploadFileName}`
+
+DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 및 버킷에 저장되어 있는 해당 영상 삭제
+
+삭제에 성공했을 경우: "deleted" 리턴
+
+삭제에 실패했을 경우: "cannot delete file from bucket." 리턴
+
 
 
 
