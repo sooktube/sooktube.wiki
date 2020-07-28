@@ -227,6 +227,18 @@ _DB의 VIDEO테이블의 uploadFileName컬럼에 저장되어 있는 파일 이�
 
 **ex. 사용자 hj가 test.mp4라는 파일을 버킷에 올릴 경우, 버킷에 올라간 파일 이름은 hj3248281738.mp4이며, VIDEO테이블의 uploadFileName 컬럼에는 hj3248281738.mp4가 저장됨. 그 후, 사용자 hj가 영상을 수정하며 test.mp4 파일이 아닌 testvideo.mp4파일을 올릴 경우, 버킷에 올릴 파일 이름을 hj3248281738.mp4로 재지정 후 업로드하면 자동으로 영상 수정 가능**
 
+#
+
+* **videoID별 영상 삭제**
+
+`[DELETE]/api/video/deletebyID/{videoID}`
+
+DB에 저장되어 있는 videoID에 대한 영상 세부정보 삭제 및 버킷에 저장되어 있는 해당 영상 삭제
+
+삭제에 성공했을 경우: "deleted" 리턴
+
+삭제에 실패했을 경우: "cannot delete file from bucket." 리턴
+
 
 
 
