@@ -261,8 +261,6 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 # VIDEOLIST(재생목록)
 
-#
-
 * **모든 재생목록 표시(_DB에 저장되어 있는 정보[제목, 설명 등]만 표시_)**
 
 [GET]/api/video/list
