@@ -146,7 +146,6 @@ response status가 200OK이면 버킷에 업로드 완료
 {
   "videoTitle":"test",
   "videoDesc":"this is a test",
-  "videoDate":"2020-07-23",
   "username":"hj",
   "uploadFileName":"fileName"
 }
