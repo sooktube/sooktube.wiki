@@ -278,11 +278,34 @@ listID는 재생목록 ID -> 각 재생목록에 대한 동영상들의 URL을 L
 
 `[POST]/api/video/list/newList`
 
+{
+    "listID": 1,
+    "videoID": 2,
+    "username": "hj"
+}
+
+{
+    "listID": 1,
+    "videoID": 3,
+    "username": "hj"
+}
+
+와 같이 각 videoID에 대해 같은 listID를 가진 열을 DB에 insert
+
 videoList 테이블(listID, videoID, username)에 재생목록 생성_(listID-videoID가 videoList 테이블의 PRIMARY KEY)_ -> **재생목록 ID 테이블과 재생목록 정보(이름, 설명) 테이블이 분리되어 있음**
 
 `[POST]/api/video/list/newList/info`
 
 listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 대한 정보 입력(listID가 PRIMARY KEY)
+
+{
+   "listID": 1,
+   "listName": "test",
+   "listDesc": "this is a test",
+   "isPublic": 1
+}
+
+와 같이 각 listID에 대한 정보 한 번만 POST
 
 
 
