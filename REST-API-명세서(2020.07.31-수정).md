@@ -264,15 +264,22 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 `[GET]/api/video/list`
 
+#
+
+
 * **listID별 재생목록 정보(_DB에 저장되어 있는 정보[제목, 설명 등]만 표시_)**
 
 `[GET]/api/video/list/ID/{listID}`
+
+#
 
 * **각 재생목록에 저장되어 있는 동영상 접근 URL 목록**
 
 `[GET]/api/video/list/URL/{listID}`
 
 listID는 재생목록 ID -> 각 재생목록에 대한 동영상들의 URL을 List 형태로 한 번에 리턴
+
+#
 
 * **재생목록 만들기(2가지 API 사용)**
 
