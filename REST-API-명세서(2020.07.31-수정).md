@@ -318,6 +318,7 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 # SEARCH(검색)
 
 * **videoTitle별 검색**
+
 `[GET]/api/video/search/title/{videoTitle}`
 
 모든 영상 제목 중 사용자가 입력한 검색값을 가지고 있는 영상 정보 모두 리턴
