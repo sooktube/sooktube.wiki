@@ -315,6 +315,9 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 와 같이 각 listID에 대한 정보 한 번만 POST
 
 
+#SEARCH
+
+
 
 
 
