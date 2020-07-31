@@ -274,6 +274,16 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 listID는 재생목록 ID -> 각 재생목록에 대한 동영상들의 URL을 List 형태로 한 번에 리턴
 
+* **재생목록 만들기(2가지 API 사용)**
+
+`[POST]/api/video/list/newList`
+
+videoList 테이블(listID, videoID, username)에 재생목록 생성_(listID-videoID가 videoList 테이블의 PRIMARY KEY)_ -> **재생목록 ID 테이블과 재생목록 정보(이름, 설명) 테이블이 분리되어 있음**
+
+`[POST]/api/video/list/newList/info`
+
+listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 대한 정보 입력(listID가 PRIMARY KEY)
+
 
 
 
