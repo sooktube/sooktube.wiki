@@ -315,7 +315,40 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 와 같이 각 listID에 대한 정보 한 번만 POST
 
 
-#SEARCH
+# SEARCH(검색)
+
+* **videoTitle별 검색**
+`[GET]/api/video/search/title/{videoTitle}`
+
+모든 영상 제목 중 사용자가 입력한 검색값을 가지고 있는 영상 정보 모두 리턴
+
+**한글로 검색할 경우 한 글자 이상이어야 함**
+
+ex. `/api/video/search/title/한글`
+
+[
+    {
+        "videoID": 43,
+        "videoTitle": "한글",
+        "videoDesc": "dd",
+        "videoDate": "2020-07-30T08:07:11.000+0000",
+        "username": "hj",
+        "uploadFileName": "test1231596095284381",
+        "videoPath": null
+    },
+    {
+        "videoID": 53,
+        "videoTitle": "이건한글",
+        "videoDesc": "dd",
+        "videoDate": "2020-07-30T08:30:21.000+0000",
+        "username": "hj",
+        "uploadFileName": "test1231596095284381",
+        "videoPath": null
+    }
+]
+
+-> 제목에 '한글'이 들어간 모든 영상들의 정보 리턴
+
 
 
 
