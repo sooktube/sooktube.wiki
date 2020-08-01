@@ -277,18 +277,32 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 #
 
+* **각 재생목록에 저장되어 있는 동영상 접근 URL 목록 및 재생목록 정보(이름, 설명, 수정여부 등)**
 
-* **listID별 재생목록 정보(_DB에 저장되어 있는 정보[제목, 설명 등]만 표시_)**
-
-`[GET]/api/video/list/ID/{listID}`
-
-#
-
-* **각 재생목록에 저장되어 있는 동영상 접근 URL 목록**
-
-`[GET]/api/video/list/URL/{listID}`
+`[GET]/api/video/list/desc/URL/{listID}`
 
 listID는 재생목록 ID -> 각 재생목록에 대한 동영상들의 URL을 List 형태로 한 번에 리턴
+
+ex. `/api/video/list/desc/URL/1`
+
+재생목록ID 1에 대한 모든 영상의 url, 1번 재생목록에 대한 정보 리턴
+
+[
+    {
+        "listID": 1,
+        "videoID": 62,
+        "userID": null,
+        "listName": "dd",
+        "listDesc": "dd",
+        "username": "hj",
+        "isPublic": 1,
+        "like": 0,
+        "dislike": 0,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/hye1596254288100?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=soktube%40appspot.gserviceaccount.com%2F20200801%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20200801T052310Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=0ca8b7684fa10d1b743a4f38ae1c9fb87f389f48962d04d725ce20349bbe3772bb98b06c2914f6307236ac34755d78c8b5c4bccb523055f7ae843ee1a6fa79b0d4e4d0847e13e6ec942949c80914c3179fc45365523dd8b68fdfda8206b2cb3293af288be9c81e6eb28454d3d0787931e44d73a13216a243ab09a4cb4d51f4a08e8e59ac693e3488457f39c2ee24c85ab108e78000b5a8b61335ed53ace24d1fba22f0da466c84f78a07c7a515fe6a5c72621b273feb7de3030694579e2316928024d735dffb557008ab5524cd82e9ba11f461a9fbf7431994ca76b1c08aac6eb40f1fb5ae086587f7c7a9efb47551303e8a634ce0b23e5b8f942a73d76f597e"
+    }, ...]
+
+
+
 
 #
 
