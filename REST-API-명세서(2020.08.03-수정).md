@@ -167,67 +167,42 @@ response status가 200OK이면 버킷에 업로드 완료
 
 #
 
-* **VideoID별 영상 URL 불러오기**
+* **VideoID별 영상 URL 및 정보 불러오기**
 
-`[GET]/api/video/getVideobyID/{videoID}`
+`[GET]/api/video/desc/url/ID/{videoID}`
 
-ex. `/api/video/getVideobyID/3` -> videoID가 3인 영상 URL 리턴 
+ex. `/api/video/desc/url/ID/3` -> videoID가 3인 영상 URL 및 정보 리턴
 
-#
+ {
+    "videoID": 62,
+    "videoTitle": "aaa",
+    "videoDesc": "aaaa",
+    "videoDate": "2020-08-01T04:20:12.000+0000",
+    "username": "hj",
+    "uploadFileName": "hye1596254288100",
+    "videoPath": "https://storage.googleapis.com/soktube.appspot.com..."
+}
 
-* **username별 영상 URL 불러오기**
-
-`[GET]/api/video/getVideobyUser/{username}`
-
-각 username에 대한 영상 접근 URL을 List 형태로 리턴
-
-ex. `/api/video/getVideobyUser/hj` -> username이 hj인 사용자가 업로드한 모든 영상의 URL의 list를 리턴
-
-#
-
-* **uploadFileName별 영상 URL 불러오기**
-
-`[GET]/api/video/getVideobyFile/{uploadFileName}`
-
-uploadFileName별 영상 접근 URL을 String으로 리턴
+영상 접근 URL은 videoPath로 리턴
 
 #
 
-* **videoID별 영상 세부정보 불러오기**
+* **username별 영상 URL 및 영상 정보 불러오기**
 
-`[GET]/api/video/desc/{videoID}`
+`[GET]/api/video/desc/url/user/{username}`
 
-각 videoID별 영상 세부정보 리턴(제목, 이름 등. 유튜브 영상일 경우 videoPath에 링크 저장되어 있음)
+각 username에 대한 영상 접근 URL 및 영상 정보를 리턴
+
+ex. `/api/video/getVideobyUser/hj` -> username이 hj인 사용자가 업로드한 모든 영상정보 및 URL 리턴(URL은 videoPath 형태로 리턴)
+
 
 #
 
-* **username별 영상 세부정보 불러오기**
+* **uploadFileName별 영상 URL 및 정보 불러오기**
 
-`[GET]/api/video/desc/user/{username}`
+`[GET]/api/video/desc/url/filename/{uploadFileName}`
 
-각 username별 영상 세부정보를 리스트 형태로 리턴
-
-ex. username이 hj인 사용자의 영상 세부정보([GET]/api/video/desc/user/hj)
-
--> [
-    {
-        "videoID": 3,
-        "videoTitle": "test",
-        "videoDesc": "test video",
-        "videoDate": "2020-07-22T00:00:00.000+0000",
-        "username": "hj",
-        "uploadFileName": "vTest1.mp4",
-        "videoPath": null
-    },
-    {
-        "videoID": 4,
-        "videoTitle": "test",
-        "videoDesc": "test video",
-        "videoDate": "2020-07-22T00:00:00.000+0000",
-        "username": "hj",
-        "uploadFileName": "null1595568548674vTest2.mp4",
-        "videoPath": null
-    }, ...]
+uploadFileName별 영상 접근 URL 및 영상 정보 리턴
 
 #
 
@@ -360,7 +335,7 @@ ex. `/api/video/search/title/한글`
         "videoDate": "2020-07-30T08:07:11.000+0000",
         "username": "hj",
         "uploadFileName": "test1231596095284381",
-        "videoPath": null
+        "videoPath": "버킷에 저장되어 있는 영상 접근 url"
     },
     {
         "videoID": 53,
@@ -369,7 +344,7 @@ ex. `/api/video/search/title/한글`
         "videoDate": "2020-07-30T08:30:21.000+0000",
         "username": "hj",
         "uploadFileName": "test1231596095284381",
-        "videoPath": null
+        "videoPath": "버킷에 저장되어 있는 영상 접근 url"
     }
 ]
 
@@ -382,6 +357,8 @@ ex. `/api/video/search/title/한글`
 `[GET]/api/video/list/search/name/{listName}`
 
 모든 재생목록 이름(제목) 중 사용자가 입력한 검색값을 가지고 있는 영상 정보 모두 리턴
+
+각 영상의 링크는 URL로 리턴
 
 **한글로 검색할 경우 검색값이 한 글자 이상이어야 함**
 
