@@ -1,12 +1,12 @@
 # API목록
 
-* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.01-%EC%88%98%EC%A0%95)#user)
+* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.03-%EC%88%98%EC%A0%95)#user)
 
-* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.01-%EC%88%98%EC%A0%95)#video)
+* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.03-%EC%88%98%EC%A0%95)#video)
 
-* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.01-%EC%88%98%EC%A0%95)#videolist재생목록)
+* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.03-%EC%88%98%EC%A0%95)#videolist재생목록)
 
-* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.01-%EC%88%98%EC%A0%95)#search검색)
+* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.03-%EC%88%98%EC%A0%95)#search검색)
 
 
 # USER
@@ -53,7 +53,9 @@
 회원가입 시 위와 같이 userID, username, password 정보를 POST -> 같은 이름의 userID가 DB에 존재하는지 확인
 
 _(존재하면 TRY AGAIN, 존재하지 않으면 OK String으로 리턴)_
+
 # 
+
 * **사용자 닉네임(username) 중복확인**
 
 `[POST]/api/register/usernameCheck`
@@ -69,7 +71,9 @@ _(존재하면 TRY AGAIN, 존재하지 않으면 OK String으로 리턴)_
 회원가입 시 위와 같이 userID, username, password 정보를 POST -> 같은 이름의 username이 DB에 존재하는지 확인
 
 _(존재하면 TRY AGAIN, 존재하지 않으면 OK String으로 리턴)_
+
 #
+
 * **현재 로그인한 사용자 ID(userID) 리턴**
 
 `[GET]/api/auth/myID`
@@ -79,6 +83,7 @@ _(존재하면 TRY AGAIN, 존재하지 않으면 OK String으로 리턴)_
 arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 방법 -> Header name:authorization / Header Value: Bearer {발급받은 토큰}
 
 #
+
 * **현재 로그인한 사용자 닉네임(별명, username) 리턴**
 
 `[GET]/api/auth/myName`
