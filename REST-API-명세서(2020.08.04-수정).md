@@ -140,7 +140,7 @@ response status가 200OK이면 버킷에 업로드 완료
 
 * **Google Cloud Storage에 저장되어 있는 영상 링크 생성**
 
-`[POST]/api/video/getVideo`
+`[POST]/api/bucket/url`
 
 {
   "bucketName": "soktube.appspot.com",
@@ -332,6 +332,24 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
   "username": "hj"
 }`
 
+#
+
+* **Google Cloud Storage에 저장되어 있는 썸네일 링크 생성**
+
+`[POST]/api/bucket/url`
+
+{
+  "bucketName": "soktube.appspot.com",
+  "uploadFileName": " hj1595568648138vTest2.mp4"
+}
+
+과 같이 버킷 이름, 가져올 파일명(버킷에 저장되어 있는 파일 이름)을 POST요청
+
+**가져올 파일명(uplaodFileName)은 `[POST]api/videolist/add/thumbnail`에서 리턴된 String 배열 중 첫번째 값**
+
+결과: https://storage.googleapis.com/soktube.appspot.com/~과 같은 url 생성 -> 해당 url로 업로드되어 있는 객체(썸네일) 접근 가능
+
+
 파일 정보 POST 후 버킷에 업로드된 파일 이름과 업로드 URL 리턴 -> 파일 업로드 방법은 영상 업로드 방법과 같음(PUT~)
 
 # SEARCH(검색)
@@ -380,6 +398,8 @@ ex. `/api/video/search/title/한글`
 각 영상의 링크는 URL로 리턴
 
 **한글로 검색할 경우 검색값이 한 글자 이상이어야 함**
+
+
 
 
 
