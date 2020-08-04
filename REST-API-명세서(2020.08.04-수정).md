@@ -8,6 +8,8 @@
 
 * [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.04-%EC%88%98%EC%A0%95)#search검색)
 
+* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.04-%EC%88%98%EC%A0%95)#좋아요/싫어요)
+
 
 # USER
 
