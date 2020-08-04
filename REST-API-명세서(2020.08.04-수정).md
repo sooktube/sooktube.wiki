@@ -319,6 +319,19 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 
 와 같이 각 listID에 대한 정보 한 번만 POST
 
+#
+
+* **재생목록 썸네일 업로드**
+
+[POST]api/videolist/add/thumbnail
+
+{
+  "bucketName": "soktube.appspot.com",
+  "uploadFileName": "vTest1.jpg",
+  "username": "hj"
+}
+
+파일 정보 POST 후 버킷에 업로드된 파일 이름과 업로드 URL 리턴 -> 파일 업로드 방법은 영상 업로드 방법과 같음(PUT~)
 
 # SEARCH(검색)
 
