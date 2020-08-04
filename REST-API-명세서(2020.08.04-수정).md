@@ -323,7 +323,7 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 
 * **재생목록 썸네일 업로드**
 
-[POST]api/videolist/add/thumbnail
+`[POST]api/videolist/add/thumbnail`
 
 {
   "bucketName": "soktube.appspot.com",
