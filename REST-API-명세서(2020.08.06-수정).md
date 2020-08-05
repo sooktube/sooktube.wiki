@@ -448,25 +448,32 @@ ex. `/api/video/search/title/한글`
 
 * **재생목록 내 영상에 대한 제목 검색**
 
-`[GET]/api/video/list/listID/{listID}/search/title/{videoTitle}`
+`[GET]/api/video/list/listID/{listID}/user/{username}/search/title/{videoTitle}`
 
 각 재생목록 내에 있는 영상을 제목으로 검색 후 영상 정보 및 url 리턴
 
-ex. /api/video/list/listID/1/search/title/test
+ex. /api/video/list/listID/1/user/hj/search/title/산
 
 `[
-    {
-        "videoID": 76,
-        "videoTitle": "testtest",
-        "videoDesc": "test",
-        "videoDate": "2020-08-04T05:50:23.000+0000",
+        {
+        "videoID": 75,
+        "videoTitle": "산2",
+        "videoDesc": "산입니다 ",
+        "videoDate": "2020-08-04T05:26:00.000+0000",
         "username": "test123",
-        "uploadFileName": "test1231596520212757",
+        "uploadFileName": "test1231596518750286",
         "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
-        "listID": 1
-    },...]`
+        "listID": 1,
+        "like": 0,
+        "dislike": -1,
+        "recommended": 1
+    }...]`
 
-_재생목록 ID가 1인 재생목록 내에 있는 영상 중 제목에 "test"가 포함되는 동영상들의 정보 및 url 리턴_
+_재생목록 ID가 1인 재생목록 내에 있는 영상 중 제목에 "산"이 포함되는 동영상들의 정보 및 url 리턴._
+
+**"like"/"dislike": {username}이 해당 영상 자체에 좋아요/싫어요 표시를 하였는지 여부(좋아요 했을 경우 like:1, dislike:0 & 싫어요 했을 경우 like:0, dislike:-1)**
+
+**"recommended": {username}이 해당 영상이 재생목록에 올라가도 된다고 "추천"하였는지 여부(추천했을 경우 1, 추천하지 않았을 경우 -1)**
 
 # 좋아요/싫어요
 
