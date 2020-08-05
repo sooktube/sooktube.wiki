@@ -1,14 +1,14 @@
 # API목록
 
-* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#user)
+* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.06-%EC%88%98%EC%A0%95)#user)
 
-* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#video)
+* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.06-%EC%88%98%EC%A0%95)#video)
 
-* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#videolist재생목록)
+* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.06-%EC%88%98%EC%A0%95)#videolist재생목록)
 
-* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#search검색)
+* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.06-%EC%88%98%EC%A0%95)#search검색)
 
-* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#좋아요싫어요)
+* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.06-%EC%88%98%EC%A0%95)#좋아요싫어요)
 
 
 # USER
@@ -359,7 +359,8 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
    "listName": "test",
    "listDesc": "this is a test",
    "isPublic": 1,
-   "thumbnail":"hj39392910"
+   "thumbnail":"hj39392910",
+   "username":"hj"
 }
 
 와 같이 각 listID에 대한 정보 한 번만 POST
@@ -477,7 +478,7 @@ _재생목록 ID가 1인 재생목록 내에 있는 영상 중 제목에 "test"�
 
 username이 재생목록 생성자의 username과 같을 경우, 좋아요 수 5 이상으로 set
 
-ex. /api/video/list/like/1/75
+ex. /api/video/list/like/1/75/hj
 
 만약 좋아요 수가 3이고 싫어요 수가 -1이면, `[
     3,
@@ -487,7 +488,15 @@ ex. /api/video/list/like/1/75
 
 #
 
-<싫어요>
+**<좋아요 취소>**
+
+`[PUT]/api/video/list/revert/like/{listID}/{videoID}/{username}`
+
+선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
+
+#
+
+**<싫어요>**
 
 `[PUT]/api/video/list/dislike/{listID}/{videoID}`
 
@@ -498,6 +507,14 @@ ex. /api/video/list/like/1/75
     -5,
     -1
 ]` 리턴(좋아요+싫어요 = 4 + (-5) = -1 이므로 재생목록에서 동영상 삭제. 삭제되었다는 것을 알려주기 위해 리턴된 배열의 마지막 값이 -1)
+
+#
+
+**<싫어요 취소>**
+
+`[PUT]/api/video/list/revert/dislike/{listID}/{videoID}/{username}`
+
+선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
 
 #
 
