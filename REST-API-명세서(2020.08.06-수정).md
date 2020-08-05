@@ -309,7 +309,7 @@ ex. `/api/video/list/desc/URL/1/hj`
 
 _**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
 
-_**"recommended" -> 사용자({username})이 재생목록 내에 있는 해당 영상(listID 1의 videoID 75)를 추천했는지 여부를 알려줌**_
+_**"recommended" -> 사용자({username})이 재생목록 내에 있는 해당 영상(listID 1의 videoID 75)를 추천했는지 여부를 알려줌. 추천했을 경우 1, 추천하지 않았을 경우 0**_
 
 #
 
