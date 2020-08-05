@@ -261,7 +261,7 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 * **DB에 저장되어 있는 재생목록 정보**
 
-`[GET]api/videolist/desc/thumbnail/{listID}`
+`[GET]/api/videolist/desc/thumbnail/{listID}`
 
 `[
     {
@@ -274,12 +274,11 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
         "thumbnail": "test1231596522745278",
         "like": 0,
         "dislike": 0,
-        "url": null,
-        "uploadFileName": null
-    },...
-]`
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "uploadFileName": "test1231596518615114"
+    },`
 
-DB에 저장되어 있는 재생목록의 모든 정보 리턴
+DB에 저장되어 있는 재생목록 내 영상의 모든 정보 리턴(URL은 재생목록 내 동영상 링크)
 
 #
 
