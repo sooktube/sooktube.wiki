@@ -265,20 +265,21 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 `[
     {
-        "listID": 1,
-        "videoID": 74,
+        "listID": 2,
+        "videoID": 0,
         "listName": "test",
         "listDesc": "test",
-        "username": "test123",
+        "username": "hj",
         "isPublic": 0,
         "thumbnail": "test1231596522745278",
         "like": 0,
         "dislike": 0,
-        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
-        "uploadFileName": "test1231596518615114"
-    },`
+        "url": null,
+        "uploadFileName": null
+    }
+]`
 
-DB에 저장되어 있는 재생목록 내 영상의 모든 정보 리턴(URL은 재생목록 내 동영상 링크)
+DB에 저장되어 있는 재생목록 내 영상의 모든 정보(제목, 생성자 등) 리턴
 
 #
 
@@ -486,6 +487,46 @@ ex. /api/video/list/like/1/75
     -5,
     -1
 ]` 리턴(좋아요+싫어요 = 4 + (-5) = -1 이므로 재생목록에서 동영상 삭제. 삭제되었다는 것을 알려주기 위해 리턴된 배열의 마지막 값이 -1)
+
+#
+
+* **동영상 자체에 대한 좋아요/싫어요 기능**
+
+**<좋아요>**
+
+`[POST]/api/like/video/{videoID}/{username}`
+
+각 사용자별 동영상 좋아요 기능
+
+해당 동영상을 이미 dislike한 이력이 있을 경우, dislike를 취소하고 like하도록 함
+
+좋아요 한 videoID와 username 리턴
+
+**<좋아요 취소>**
+
+`[DELETE]/api/like/video/revert/{videoID}/{username}`
+
+각 사용자별 동영상 좋아요 취소
+
+올바르게 취소된다면 "deleted" 리턴
+
+**<싫어요>**
+
+`[POST]/api/dislike/video/{videoID}/{username}`
+
+각 사용자별 동영상 싫어요 기능
+
+해당 동영상을 이미 like한 이력이 있을 경우, like를 취소하고 dislike 하도록 함
+
+싫어요 한 videoID와 username 리턴
+
+**<싫어요 취소>**
+
+`[DELETE]/api/dislike/video/revert/{videoID}/{username}`
+
+각 사용자별 동영상 싫어요 취소
+
+올바르게 취소된다면 "deleted" 리턴
 
 
 
