@@ -1,14 +1,14 @@
 # API목록
 
-* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.04-%EC%88%98%EC%A0%95)#user)
+* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#user)
 
-* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.04-%EC%88%98%EC%A0%95)#video)
+* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#video)
 
-* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.04-%EC%88%98%EC%A0%95)#videolist재생목록)
+* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#videolist재생목록)
 
-* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.04-%EC%88%98%EC%A0%95)#search검색)
+* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#search검색)
 
-* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.04-%EC%88%98%EC%A0%95)#좋아요싫어요)
+* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.05-%EC%88%98%EC%A0%95)#좋아요싫어요)
 
 
 # USER
@@ -426,14 +426,15 @@ ex. `/api/video/search/title/한글`
 
 `[PUT]/api/video/list/like/{listID}/{videoID}`
 
-선택한 영상에 대한 현재 좋아요 수와 (좋아요+싫어요) 값 리턴
+선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
 
 ex. /api/video/list/like/1/75
 
 만약 좋아요 수가 3이고 싫어요 수가 -1이면, `[
     3,
-    -1
-]` 리턴
+    -1,
+    0
+]` 리턴(좋아요+싫어요 = 3 + -1 = 2 이므로 아직 재생목록 내에 존재. 리턴된 배열의 마지막 값이 0)
 
 #
 
@@ -441,12 +442,13 @@ ex. /api/video/list/like/1/75
 
 `[PUT]/api/video/list/dislike/{listID}/{videoID}`
 
-선택한 영상에 대한 현재 싫어요 수와 (좋아요+싫어요) 값 리턴
+선택한 영상에 대한 현재 싫어요 수와 싫어요 수, 삭제 여부를 배열로 리턴
 
 만약 좋아요 수가 4이고 싫어요 수가 -5이면, `[
+    4,
     -5,
     -1
-]` 리턴
+]` 리턴(좋아요+싫어요 = 4 + (-5) = -1 이므로 재생목록에서 동영상 삭제. 삭제되었다는 것을 알려주기 위해 리턴된 배열의 마지막 값이 -1)
 
 
 
