@@ -33,13 +33,20 @@
    * videoID: 비디오 아이디(**FK**) `references VIDEO(videoID)`
    * userID: 댓글 작성자 아이디(**FK**) `references user(userID)`
 
-- **videoList**(재생목록 정보 테이블):
+- **videoList**(재생목록 내 영상 정보 테이블):
+   * listID(**PK**): 재생목록 아이디 `int auto_increment`
+   * videoID: 비디오 아이디(**FK**) `references VIDEO(videoID)`
+   * username: 재생목록 생성자 아이디(**FK**) `references user(username)`
+   * like: 재생목록 내 영상 좋아요
+   * dislike: 재생목록 내 영상 싫어요
+
+- **listInfo**(재생목록 정보 테이블)
    * listID(**PK**): 재생목록 아이디 `int auto_increment`
    * listName: 재생목록 이름 `varchar(50) not null`
    * listDesc: 재생목록 설명 `text`
    * isPublic: 다른 사람의 수정 여부 기능 결정. 0이면 수정 불가(최초 생성 후 수정 불가), 1이면 다른 사용자들이 수정 가능 `booblean default 0`
-   * videoID: 비디오 아이디(**FK**) `references VIDEO(videoID)`
-   * userID: 재생목록 생성자 아이디(**FK**) `references user(userID)`
+   * thumbnail: 썸네일 파일 이름
+   * username: 재생목록 최초 생성자 username 
 
 - **listLike**(재생목록 좋아요 테이블):
    * likeID(**PK**): 좋아요 아이디 `int auto_increment`
