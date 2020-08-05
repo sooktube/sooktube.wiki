@@ -285,7 +285,7 @@ DB에 저장되어 있는 재생목록 내 영상의 모든 정보(제목, 생�
 
 * **각 재생목록에 저장되어 있는 "모든" 동영상 접근 URL 목록 및 영상(이름, 설명, 생성날짜 등)**
 
-`[GET]/api/video/list/desc/URL/{listID}`
+`[GET]/api/video/list/desc/URL/{listID}/{username}`
 
 listID는 재생목록 ID -> 각 재생목록에 대한 동영상들의 URL을 List 형태로 한 번에 리턴
 
@@ -294,31 +294,40 @@ ex. `/api/video/list/desc/URL/1`
 재생목록ID 1에 대한 모든 영상의 url, 1번 재생목록에 존재하는 영상에 대한 정보 리턴
 
 `[
-    {
-        "videoID": 74,
-        "videoTitle": "산 ",
-        "videoDesc": "산입니다",
-        "videoDate": "2020-08-04T05:23:42.000+0000",
+        {
+        "videoID": 75,
+        "videoTitle": "산2",
+        "videoDesc": "산입니다 ",
+        "videoDate": "2020-08-04T05:26:00.000+0000",
         "username": "test123",
-        "uploadFileName": "test1231596518615114",
-        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/test1231596518615114?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=no_app_id%40localhost%2F20200804%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20200804T070825Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-..."
-    },...]`
+        "uploadFileName": "test1231596518750286",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.com...",
+        "listID": 1,
+        "like": 0,
+        "dislike": -1
+    },]`
+
+_**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
 
 #
 
 * **재생목록 내 동영상 중 좋아요+싫어요 수가 5 "이상"인 동영상 정보 및 URL**
 
-`[GET]/api/video/list/desc/URL/GTEQ/5/{listID}`
+`[GET]/api/video/list/desc/URL/GTEQ/5/{listID}/{username}`
 
 각 재생목록에 대한 동영상들의 URL 및 영상 정보(이름, 생성날짜, 생성자 등)를 List 형태로 한 번에 리턴
+
+_**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
 
 #
 
 * **재생목록 내 동영상 중 좋아요+싫어요 수가 "0 이상 5 미만"인 동영상 정보 및 URL**
 
-`[GET]/api/video/list/desc/URL/GTEQ/0/LT/5/{listID}`
+`[GET]/api/video/list/desc/URL/GTEQ/0/LT/5/{listID}/{username}`
 
 각 재생목록에 대한 동영상들의 URL 및 영상 정보(이름, 생성날짜, 생성자 등)를 List 형태로 한 번에 리턴
+
+_**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
 
 #
 
