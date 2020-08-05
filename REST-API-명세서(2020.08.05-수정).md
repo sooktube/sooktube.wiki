@@ -467,13 +467,15 @@ _재생목록 ID가 1인 재생목록 내에 있는 영상 중 제목에 "test"�
 
 # 좋아요/싫어요
 
-* **재생목록 내 영상에 대한 좋아요/싫어요 기능**
+* **재생목록 내 영상에 대한 좋아요/싫어요(추천/비추천) 기능**
 
-<좋아요>
+**<좋아요>**
 
-`[PUT]/api/video/list/like/{listID}/{videoID}`
+`/api/video/list/like/{listID}/{videoID}/{username}`
 
 선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
+
+username이 재생목록 생성자의 username과 같을 경우, 좋아요 수 5 이상으로 set
 
 ex. /api/video/list/like/1/75
 
