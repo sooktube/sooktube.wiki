@@ -19,13 +19,15 @@
    * videoDesc: 비디오에 대한 짧은 설명 `text not null`
    * videoDate: 비디오 생성 날짜(시스템 현재 날짜 자동 삽입) `date not null`
    * videoPath: 영상 저장 경로 `text not null`
-   * userID: 업로더(**FK**) `references user(userID)`
+   * username: 업로더(**FK**) `references user(username)`
 
 - **videoLike**(영상 좋아요 테이블):
-   * likeID(**PK**): 좋아요 아이디 `int auto_increment`
-   * videoID: 비디오 아이디(**FK**) `references VIDEO(videoID)`
-   * userID: 좋아요를 누른 사용자 아이디(**FK**) `references user(userID)`
+   * videoID: 비디오 아이디(**FK**) `references VIDEO(videoID)`(**PK**)
+   * username: 좋아요를 누른 사용자이름(**FK**) `references user(username)`(**PK**)
 
+- **videoDisike**(영상 싫어요 테이블):
+   * videoID: 비디오 아이디(**FK**) `references VIDEO(videoID)`(**PK**)
+   * username: 싫어요를 누른 사용자이름(**FK**) `references user(username)`(**PK**)
 
 - **COMMENTS**(영상 댓글 테이블):
    * commentID(**PK**): 댓글 아이디 `int auto_increment`
@@ -36,7 +38,7 @@
 - **videoList**(재생목록 내 영상 정보 테이블):
    * listID(**PK**): 재생목록 아이디 `int auto_increment`
    * videoID: 비디오 아이디(**FK**) `references VIDEO(videoID)`
-   * username: 재생목록 생성자 아이디(**FK**) `references user(username)`
+   * username: 재생목록 생성자 이름(**FK**) `references user(username)`
    * like: 재생목록 내 영상 좋아요
    * dislike: 재생목록 내 영상 싫어요
 
@@ -49,9 +51,17 @@
    * username: 재생목록 최초 생성자 username 
 
 - **listLike**(재생목록 좋아요 테이블):
-   * likeID(**PK**): 좋아요 아이디 `int auto_increment`
-   * listID: 재생목록 아이디(**FK**) `references videoList(listID)`
-   * userID: 좋아요를 누른 사용자 아이디(**FK**) `references user(userID)`
+   * listID: 재생목록 아이디(**FK**) `references videoList(listID)`(**PK**)
+   * username: 좋아요를 누른 사용자 아이디(**FK**) `references user(userID)`(**PK**)
+
+- **listDislike**(재생목록 싫어요 테이블):
+   * listID: 재생목록 아이디(**FK**) `references videoList(listID)`(**PK**)
+   * username: 싫어요를 누른 사용자 아이디(**FK**) `references user(userID)`(**PK**)
+
+- **recommendVideo_list**(재생목록 내 영상 추천 테이블):
+   * listID: 재생목록 아이디(**PK**)
+   * videoID: 영상 아이디(**PK**)
+   * username: 재생목록 내에 영상이 있어도 좋다고 추천한 사용자 이름(**PK**)
 
 - **HATE**(재생목록 신고 테이블):
    * hateID(**PK**): 신고 테이블 아이디 `int auto_increment`
