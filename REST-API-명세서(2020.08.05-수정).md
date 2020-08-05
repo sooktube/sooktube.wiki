@@ -427,11 +427,33 @@ ex. `/api/video/search/title/한글`
 
 `[GET]/api/video/list/search/name/{listName}`
 
-모든 재생목록 이름(제목) 중 사용자가 입력한 검색값을 가지고 있는 영상 정보 모두 리턴
-
-각 영상의 링크는 URL로 리턴
+모든 재생목록 이름(제목) 중 사용자가 입력한 검색값을 가지고 있는 재생목록 리턴(재생목록 정보 & 썸네일 url만 리턴)
 
 **한글로 검색할 경우 검색값이 한 글자 이상이어야 함**
+
+#
+
+* **재생목록 내 영상에 대한 제목 검색**
+
+`[GET]/api/video/list/listID/{listID}/search/title/{videoTitle}`
+
+각 재생목록 내에 있는 영상을 제목으로 검색 후 영상 정보 및 url 리턴
+
+ex. /api/video/list/listID/1/search/title/test
+
+`[
+    {
+        "videoID": 76,
+        "videoTitle": "testtest",
+        "videoDesc": "test",
+        "videoDate": "2020-08-04T05:50:23.000+0000",
+        "username": "test123",
+        "uploadFileName": "test1231596520212757",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "listID": 1
+    },...]`
+
+_재생목록 ID가 1인 재생목록 내에 있는 영상 중 제목에 "test"가 포함되는 동영상들의 정보 및 url 리턴_
 
 # 좋아요/싫어요
 
