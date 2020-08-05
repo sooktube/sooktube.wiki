@@ -282,7 +282,7 @@ DB에 저장되어 있는 재생목록 내 영상의 모든 정보 리턴(URL은
 
 #
 
-* **각 재생목록에 저장되어 있는 동영상 접근 URL 목록 및 영상(이름, 설명, 생성날짜 등)**
+* **각 재생목록에 저장되어 있는 "모든" 동영상 접근 URL 목록 및 영상(이름, 설명, 생성날짜 등)**
 
 `[GET]/api/video/list/desc/URL/{listID}`
 
@@ -302,6 +302,22 @@ ex. `/api/video/list/desc/URL/1`
         "uploadFileName": "test1231596518615114",
         "videoPath": "https://storage.googleapis.com/soktube.appspot.com/test1231596518615114?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=no_app_id%40localhost%2F20200804%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20200804T070825Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-..."
     },...]`
+
+#
+
+* **재생목록 내 동영상 중 좋아요+싫어요 수가 5 "이상"인 동영상 정보 및 URL**
+
+`[GET]/api/video/list/desc/URL/GTEQ/5/{listID}`
+
+각 재생목록에 대한 동영상들의 URL 및 영상 정보(이름, 생성날짜, 생성자 등)를 List 형태로 한 번에 리턴
+
+#
+
+* **재생목록 내 동영상 중 좋아요+싫어요 수가 "0 이상 5 미만"인 동영상 정보 및 URL**
+
+`[GET]/api/video/list/desc/URL/GTEQ/0/LT/5/{listID}`
+
+각 재생목록에 대한 동영상들의 URL 및 영상 정보(이름, 생성날짜, 생성자 등)를 List 형태로 한 번에 리턴
 
 #
 
