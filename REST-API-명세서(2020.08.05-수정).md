@@ -289,7 +289,7 @@ DB에 저장되어 있는 재생목록 내 영상의 모든 정보(제목, 생�
 
 listID는 재생목록 ID -> 각 재생목록에 대한 동영상들의 URL을 List 형태로 한 번에 리턴
 
-ex. `/api/video/list/desc/URL/1`
+ex. `/api/video/list/desc/URL/1/hj`
 
 재생목록ID 1에 대한 모든 영상의 url, 1번 재생목록에 존재하는 영상에 대한 정보 리턴
 
@@ -517,7 +517,7 @@ ex. /api/video/list/like/1/75
 
 각 사용자별 동영상 좋아요 취소
 
-올바르게 취소된다면 "deleted" 리턴
+올바르게 취소된다면 "like reverted" 리턴
 
 **<싫어요>**
 
@@ -535,7 +535,40 @@ ex. /api/video/list/like/1/75
 
 각 사용자별 동영상 싫어요 취소
 
-올바르게 취소된다면 "deleted" 리턴
+올바르게 취소된다면 "dislike reverted" 리턴
+
+#
+
+* **각 재생목록에 대한 좋아요/싫어요 기능**
+
+**<좋아요>**
+
+`[POST]/api/video/list/likeList/{listID}/{username}`
+
+해당 재생목록을 이미 dislike한 이력이 있을 경우, dislike를 취소하고 like하도록 함
+
+좋아요 한 listID와 username 리턴
+
+* **<좋아요 취소>**
+
+`[DELETE]/api/video/list/revert/like/{listID}/{username}`
+
+올바르게 취소되면 "like reverted" 리턴
+
+* **<싫어요>**
+
+`[POST]/api/video/list/dislikeList/{listID}/{username}`
+
+해당 재생목록을 이미 like한 이력이 있을 경우, like를 취소하고 dislike하도록 함
+
+싫어요 한 listID와 username 리턴
+
+* **<싫어요 취소>**
+
+`[DELETE]/api/video/list/revert/dislike/{listID}/{username}`
+
+올바르게 취소되면 "dislike reverted" 리턴
+
 
 
 
