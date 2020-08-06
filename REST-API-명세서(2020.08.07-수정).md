@@ -20,7 +20,7 @@
 ```json
 {
    "userID":"test",
-   "username":"test1,"
+   "username":"test1",
    "password":"pwd"
 }
 ```
@@ -48,7 +48,7 @@
 ```json
 {
    "userID":"test",
-   "username":"test1,"
+   "username":"test1",
    "password":"pwd"
 }
 ```
@@ -66,7 +66,7 @@ _(존재하면 TRY AGAIN, 존재하지 않으면 OK String으로 리턴)_
 ```json
 {
    "userID":"test",
-   "username":"test1,"
+   "username":"test1",
    "password":"pwd"
 }
 ```
