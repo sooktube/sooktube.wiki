@@ -617,6 +617,30 @@ ex. /api/video/list/like/1/75/hj
 
 올바르게 취소되면 "dislike reverted" 리턴
 
+#
+
+* **영상에 대한 좋아요, 싫어요 값(개수) 가져오기**
+
+`[GET]/api/like/dislike/count/videoID/{videoID}`
+
+해당 videoID에 대한 좋아요, 싫어요 개수를 배열로 리턴
+
+ex. `/api/like/dislike/count/videoID/78`
+
+-> videoID 78번 영상을 username이 "hj, hye, test123"인 사용자 3명이 좋아요 표시, 다른 사용자 2명이 싫어요 표시한 경우 -> [
+    3,
+    2
+] 리턴(리턴 배열 count[2]에서 count[0]은 like 개수, count[1]은 dislike 개수)
+
+#
+
+* **재생목록에 대한 좋아요, 싫어요 값(개수) 가져오기**
+
+`[GET]/api/like/dislike/count/listID/{listID}`
+
+해당 listID에 대한 좋아요, 싫어요 개수를 배열로 리턴
+
+리턴 배열(int[2])에서 index 0은 like 개수, index 1은 dislike 개수
 
 
 
