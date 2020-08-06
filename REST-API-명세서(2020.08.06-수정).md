@@ -17,13 +17,13 @@
 
 `[POST]/api/register/local`
 
-`
+```json
 {
    "userID":"test",
    "username":"test1,"
    "password":"pwd"
 }
-`
+```
 
 과 같이 아이디, 닉네임(username), 비밀번호 입력. userID는 user테이블의 primary key
 # 
@@ -32,25 +32,26 @@
 
 `[POST]/api/authenticate`
 
-`
+```json
 {
    "userID":"test",
    "password":"pwd"
 }
-`
+```
+
 과 같이 userID, password만 입력 후 jwt 토큰 발급
 # 
 * **사용자 아이디(userID) 중복확인**
 
 `[POST]/api/register/idCheck`
 
-`
+```json
 {
    "userID":"test",
    "username":"test1,"
    "password":"pwd"
 }
-`
+```
 
 회원가입 시 위와 같이 userID, username, password 정보를 POST -> 같은 이름의 userID가 DB에 존재하는지 확인
 
@@ -62,13 +63,13 @@ _(존재하면 TRY AGAIN, 존재하지 않으면 OK String으로 리턴)_
 
 `[POST]/api/register/usernameCheck`
 
-`
+```json
 {
    "userID":"test",
    "username":"test1,"
    "password":"pwd"
 }
-`
+```
 
 회원가입 시 위와 같이 userID, username, password 정보를 POST -> 같은 이름의 username이 DB에 존재하는지 확인
 
@@ -114,11 +115,13 @@ arc/postman으로 API 결과 확인할 경우 -> **body content type: applicatio
 
 `[POST]/api/video/createURL`
 
+```json
 {
   "bucketName": "soktube.appspot.com",
   "uploadFileName": "vTest1.mp4",
   "username": "hj"
 }
+```
 
 과 같이 버킷 이름, 업로드할 파일 이름, 현재 로그인한 사용자 이름(username)을 POST 
 
@@ -144,10 +147,12 @@ response status가 200OK이면 버킷에 업로드 완료
 
 `[POST]/api/bucket/url`
 
+```json
 {
   "bucketName": "soktube.appspot.com",
   "uploadFileName": " hj1595568648138vTest2.mp4"
 }
+```
 
 과 같이 버킷 이름, 가져올 파일명(버킷에 저장되어 있는 파일 이름)을 POST요청
 
@@ -161,12 +166,14 @@ response status가 200OK이면 버킷에 업로드 완료
 
 `[POST]/api/video/upload`
 
+```json
 {
   "videoTitle":"test",
   "videoDesc":"this is a test",
   "username":"hj",
   "uploadFileName":"fileName"
 }
+```
 
 와 같이 DB에 저장할 정보 POST요청
 
@@ -180,17 +187,30 @@ response status가 200OK이면 버킷에 업로드 완료
 
 ex. `/api/video/desc/url/ID/3` -> videoID가 3인 영상 URL 및 정보 리턴
 
- {
-    "videoID": 62,
-    "videoTitle": "aaa",
-    "videoDesc": "aaaa",
-    "videoDate": "2020-08-01T04:20:12.000+0000",
-    "username": "hj",
-    "uploadFileName": "hye1596254288100",
-    "videoPath": "https://storage.googleapis.com/soktube.appspot.com..."
-}
+```json
+{
+    "videoID": 78,
+    "videoTitle": "rrrrrtest",
+    "videoDesc": "this is a test",
+    "videoDate": "2020-08-06T07:05:39.000+0000",
+    "username": "test123",
+    "uploadFileName": "test1231596687350921",
+    "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
+    "listID": 0,
+    "like": 3,
+    "dislike": 0,
+    "recommended": 0,
+    "disrecommended": 0,
+    "recCount": 0,
+    "disrecCount": 0
+} 
+```
 
 영상 접근 URL은 videoPath로 리턴
+
+"like", "dislike": 해당 videoID에 대한 전체 좋아요/싫어요 개수
+
+_"listID", "recommended", "disrecommended", "recCount", "disrecCount"는 null으로 생각_
 
 #
 
@@ -257,13 +277,37 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 `[GET]/api/video/list`
 
+```json
+[
+    {
+        "listID": 1,
+        "videoID": 0,
+        "listName": "test",
+        "listDesc": "test",
+        "username": "test123",
+        "isPublic": 0,
+        "thumbnail": "test1231596522745278",
+        "like": 3,
+        "dislike": 0,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "uploadFileName": null
+    },...
+]
+```
+
+**"videoID", "uploadFileName"은 null이라 간주. username은 재생목록 최초 생성자의 username. url은 재생목록 썸네일 이미지 url**
+
+**"like", "dislike": 해당 재생목록에 대한 좋아요/싫어요 개수**
+ 
+
 #
 
 * **DB에 저장되어 있는 재생목록 정보**
 
 `[GET]/api/videolist/desc/thumbnail/{listID}`
 
-`[
+```json
+[
     {
         "listID": 2,
         "videoID": 0,
@@ -277,7 +321,9 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
         "url": null,
         "uploadFileName": null
     }
-]`
+]
+```
+
 
 DB에 저장되어 있는 재생목록 내 영상의 모든 정보(제목, 생성자 등) 리턴
 
@@ -293,7 +339,8 @@ ex. `/api/video/list/desc/URL/1/hj`
 
 재생목록ID 1에 대한 모든 영상의 url, 1번 재생목록에 존재하는 영상에 대한 정보 리턴
 
-`[ [
+```json
+[ [
     {
         "videoID": 78,
         "videoTitle": "안녕하세요",
@@ -309,7 +356,8 @@ ex. `/api/video/list/desc/URL/1/hj`
         "disrecommended": 0,
         "recCount": 7,
         "disrecCount": -1
-    },]`
+    },]
+```
 
 _**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
 
@@ -351,17 +399,21 @@ _**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추�
 
 `[POST]/api/video/list/newList`
 
+```json
 {
     "listID": 1,
     "videoID": 2,
     "username": "hj"
 }
+```
 
+```json
 {
     "listID": 1,
     "videoID": 3,
     "username": "hj"
 }
+```
 
 와 같이 각 videoID에 대해 같은 listID를 가진 열을 DB에 insert
 
@@ -371,6 +423,7 @@ videoList 테이블(listID, videoID, username)에 재생목록 생성(_listID-vi
 
 listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 대한 정보 입력(listID가 PRIMARY KEY & AUTO_INCREMENT)
 
+```json
 {
    "listName": "test",
    "listDesc": "this is a test",
@@ -378,6 +431,7 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
    "thumbnail":"hj39392910",
    "username":"hj"
 }
+```
 
 와 같이 각 listID에 대한 정보 한 번만 POST
 
@@ -387,11 +441,13 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 
 `[POST]api/videolist/add/thumbnail`
 
-`{
+```json
+{
   "bucketName": "soktube.appspot.com",
   "uploadFileName": "vTest1.jpg",
   "username": "hj"
-}`
+}
+```
 
 #
 
@@ -399,10 +455,12 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 
 `[POST]/api/bucket/url`
 
+```json
 {
   "bucketName": "soktube.appspot.com",
   "uploadFileName": " hj1595568648138vTest2.mp4"
 }
+```
 
 과 같이 버킷 이름, 가져올 파일명(버킷에 저장되어 있는 파일 이름)을 POST요청
 
@@ -423,30 +481,34 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 
 **한글로 검색할 경우 검색값이 한 글자 이상이어야 함**
 
-ex. `/api/video/search/title/한글`
+ex. `/api/video/search/title/test`
 
+```json
 [
     {
-        "videoID": 43,
-        "videoTitle": "한글",
-        "videoDesc": "dd",
-        "videoDate": "2020-07-30T08:07:11.000+0000",
-        "username": "hj",
-        "uploadFileName": "test1231596095284381",
-        "videoPath": "버킷에 저장되어 있는 영상 접근 url"
-    },
-    {
-        "videoID": 53,
-        "videoTitle": "이건한글",
-        "videoDesc": "dd",
-        "videoDate": "2020-07-30T08:30:21.000+0000",
-        "username": "hj",
-        "uploadFileName": "test1231596095284381",
-        "videoPath": "버킷에 저장되어 있는 영상 접근 url"
-    }
+        "videoID": 78,
+        "videoTitle": "rrrrrtest",
+        "videoDesc": "this is a test",
+        "videoDate": "2020-08-06T07:05:39.000+0000",
+        "username": "test123",
+        "uploadFileName": "test1231596687350921",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "listID": 0,
+        "like": 3,
+        "dislike": 0,
+        "recommended": 0,
+        "disrecommended": 0,
+        "recCount": 0,
+        "disrecCount": 0
+    },...
 ]
+```
 
--> 제목에 '한글'이 들어간 모든 영상들의 정보 리턴
+-> 제목에 'test'가 들어간 모든 영상들의 정보 리턴
+
+**"listID", "recommended", "disrecommended", "recCount", "disrecCount"는 null로 간주. videoPath는 영상 url.**
+
+**"like", "dislike"는 해당 영상에 대한 좋아요/싫어요 수**
 
 #
 
@@ -458,6 +520,32 @@ ex. `/api/video/search/title/한글`
 
 **한글로 검색할 경우 검색값이 한 글자 이상이어야 함**
 
+ex. `/api/video/list/search/name/test`
+
+-> 재생목록 제목 중 "test"가 들어가는 재생목록 모두 리턴
+
+```json
+[
+    {
+        "listID": 1,
+        "videoID": 0,
+        "listName": "test",
+        "listDesc": "test",
+        "username": "test123",
+        "isPublic": 0,
+        "thumbnail": "test1231596522745278",
+        "like": 3,
+        "dislike": 0,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "uploadFileName": null
+    },...
+]
+```
+
+**"videoID", "uploadFileName"은 null로 간주. url은 재생목록 썸네일 이미지 url.**
+
+**"like", "dislike"는 해당 재생목록(listID)에 대한 좋아요/싫어요 수
+
 #
 
 * **재생목록 내 영상에 대한 제목 검색**
@@ -468,7 +556,8 @@ ex. `/api/video/search/title/한글`
 
 ex. /api/video/list/listID/1/user/hj/search/title/안녕
 
-`[
+```json
+[
     {
         "videoID": 78,
         "videoTitle": "안녕하세요",
@@ -484,8 +573,9 @@ ex. /api/video/list/listID/1/user/hj/search/title/안녕
         "disrecommended": 0,
         "recCount": 7,
         "disrecCount": -1
-    }
-]...`
+    },...
+]
+```
 
 _재생목록 ID가 1인 재생목록 내에 있는 영상 중 제목에 "안녕"이 포함되는 동영상들의 정보 및 url 리턴._
 
@@ -501,7 +591,7 @@ _**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추�
 
 **<좋아요>**
 
-`/api/video/list/like/{listID}/{videoID}/{username}`
+`[POST]/api/video/list/like/{listID}/{videoID}/{username}`
 
 선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
 
@@ -509,17 +599,23 @@ username이 재생목록 생성자의 username과 같을 경우, 좋아요 수 5
 
 ex. /api/video/list/like/1/75/hj
 
-만약 좋아요 수가 3이고 싫어요 수가 -1이면, `[
+만약 좋아요 수가 3이고 싫어요 수가 -1이면, 
+
+```json
+[
     3,
     -1,
     0
-]` 리턴(좋아요+싫어요 = 3 + -1 = 2 이므로 아직 재생목록 내에 존재. 리턴된 배열의 마지막 값이 0)
+]
+```
+
+리턴(좋아요+싫어요 = 3 + -1 = 2 이므로 아직 재생목록 내에 존재. 리턴된 배열의 마지막 값이 0)
 
 #
 
 **<좋아요 취소>**
 
-`[PUT]/api/video/list/revert/like/{listID}/{videoID}/{username}`
+`[DELETE]/api/video/list/revert/like/{listID}/{videoID}/{username}`
 
 선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
 
@@ -527,21 +623,27 @@ ex. /api/video/list/like/1/75/hj
 
 **<싫어요>**
 
-`[PUT]/api/video/list/dislike/{listID}/{videoID}/{username}`
+`[POST]/api/video/list/dislike/{listID}/{videoID}/{username}`
 
 선택한 영상에 대한 현재 싫어요 수와 싫어요 수, 삭제 여부를 배열로 리턴
 
-만약 좋아요 수가 4이고 싫어요 수가 -5이면, `[
+만약 좋아요 수가 4이고 싫어요 수가 -5이면, 
+
+```json
+[
     4,
     -5,
     -1
-]` 리턴(좋아요+싫어요 = 4 + (-5) = -1 이므로 재생목록에서 동영상 삭제. 삭제되었다는 것을 알려주기 위해 리턴된 배열의 마지막 값이 -1)
+]
+``` 
+
+리턴(좋아요+싫어요 = 4 + (-5) = -1 이므로 재생목록에서 동영상 삭제. 삭제되었다는 것을 알려주기 위해 리턴된 배열의 마지막 값이 -1)
 
 #
 
 **<싫어요 취소>**
 
-`[PUT]/api/video/list/revert/dislike/{listID}/{videoID}/{username}`
+`[DELETE]/api/video/list/revert/dislike/{listID}/{videoID}/{username}`
 
 선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
 
@@ -627,10 +729,11 @@ ex. /api/video/list/like/1/75/hj
 
 ex. `/api/like/dislike/count/videoID/78`
 
--> videoID 78번 영상을 username이 "hj, hye, test123"인 사용자 3명이 좋아요 표시, 다른 사용자 2명이 싫어요 표시한 경우 -> [
+-> videoID 78번 영상을 username이 "hj, hye, test123"인 사용자 3명이 좋아요 표시, 다른 사용자 2명이 싫어요 표시한 경우 -> 
+`[
     3,
     2
-] 리턴(리턴 배열 count[2]에서 count[0]은 like 개수, count[1]은 dislike 개수)
+]` 리턴(리턴 배열 count[2]에서 count[0]은 like 개수, count[1]은 dislike 개수)
 
 #
 
