@@ -217,7 +217,7 @@ uploadFileName별 영상 접근 URL 및 영상 정보 리턴
 
 `[PUT]api/video/update/{videoID}`
 
-각 videoID별 영상 세부정보 수정 -> videoTitle(제목), videoDesc(내용), videoDate(생성일->수정일)만 수정 가능
+각 videoID별 영상 세부정보 수정 -> videoTitle(제목), videoDesc(내용)만 수정 가능(videoDate는 db에서 자동으로 수정됨)
 
 #
 
@@ -293,23 +293,29 @@ ex. `/api/video/list/desc/URL/1/hj`
 
 재생목록ID 1에 대한 모든 영상의 url, 1번 재생목록에 존재하는 영상에 대한 정보 리턴
 
-`[    {
-        "videoID": 75,
-        "videoTitle": "산2",
-        "videoDesc": "산입니다 ",
-        "videoDate": "2020-08-04T05:26:00.000+0000",
+`[ [
+    {
+        "videoID": 78,
+        "videoTitle": "안녕하세요",
+        "videoDesc": "안녕하세요안",
+        "videoDate": "2020-08-06T04:55:08.000+0000",
         "username": "test123",
-        "uploadFileName": "test1231596518750286",
+        "uploadFileName": "test1231596520310958",
         "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
         "listID": 1,
-        "like": 0,
-        "dislike": -1,
-        "recommended": 1
+        "like": 1,
+        "dislike": 0,
+        "recommended": 0,
+        "disrecommended": 0,
+        "recCount": 7,
+        "disrecCount": -1
     },]`
 
 _**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
 
-_**"recommended" -> 사용자({username})이 재생목록 내에 있는 해당 영상(listID 1의 videoID 75)를 추천했는지 여부를 알려줌. 추천했을 경우 1, 추천하지 않았을 경우 0**_
+_**"recommended", "disrecommend" -> 사용자({username})이 재생목록 내에 있는 해당 영상(listID 1의 videoID 75)를 추천했는지 여부를 알려줌. 추천했을 경우 recommend: 1, 비추천했을 경우 disrecommend:-1, 모두 하지 않았을 경우 0**_
+
+_**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추천 개수 리턴**_
 
 #
 
@@ -321,6 +327,10 @@ _**"recommended" -> 사용자({username})이 재생목록 내에 있는 해당 �
 
 _**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
 
+_**"recommended", "disrecommend" -> 사용자({username})이 재생목록 내에 있는 해당 영상(listID 1의 videoID 75)를 추천했는지 여부를 알려줌. 추천했을 경우 recommend: 1, 비추천했을 경우 disrecommend:-1, 모두 하지 않았을 경우 0**_
+
+_**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추천 개수 리턴**_
+
 #
 
 * **재생목록 내 동영상 중 좋아요+싫어요 수가 "0 이상 5 미만"인 동영상 정보 및 URL**
@@ -330,6 +340,10 @@ _**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아�
 각 재생목록에 대한 동영상들의 URL 및 영상 정보(이름, 생성날짜, 생성자 등)를 List 형태로 한 번에 리턴
 
 _**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
+
+_**"recommended", "disrecommend" -> 사용자({username})이 재생목록 내에 있는 해당 영상(listID 1의 videoID 75)를 추천했는지 여부를 알려줌. 추천했을 경우 recommend: 1, 비추천했을 경우 disrecommend:-1, 모두 하지 않았을 경우 0**_
+
+_**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추천 개수 리턴**_
 
 #
 
@@ -452,28 +466,34 @@ ex. `/api/video/search/title/한글`
 
 각 재생목록 내에 있는 영상을 제목으로 검색 후 영상 정보 및 url 리턴
 
-ex. /api/video/list/listID/1/user/hj/search/title/산
+ex. /api/video/list/listID/1/user/hj/search/title/안녕
 
 `[
-        {
-        "videoID": 75,
-        "videoTitle": "산2",
-        "videoDesc": "산입니다 ",
-        "videoDate": "2020-08-04T05:26:00.000+0000",
+    {
+        "videoID": 78,
+        "videoTitle": "안녕하세요",
+        "videoDesc": "안녕하세요안",
+        "videoDate": "2020-08-06T04:55:08.000+0000",
         "username": "test123",
-        "uploadFileName": "test1231596518750286",
+        "uploadFileName": "test1231596520310958",
         "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
         "listID": 1,
-        "like": 0,
-        "dislike": -1,
-        "recommended": 1
-    }...]`
+        "like": 1,
+        "dislike": 0,
+        "recommended": 0,
+        "disrecommended": 0,
+        "recCount": 7,
+        "disrecCount": -1
+    }
+]...`
 
-_재생목록 ID가 1인 재생목록 내에 있는 영상 중 제목에 "산"이 포함되는 동영상들의 정보 및 url 리턴._
+_재생목록 ID가 1인 재생목록 내에 있는 영상 중 제목에 "안녕"이 포함되는 동영상들의 정보 및 url 리턴._
 
-**"like"/"dislike": {username}이 해당 영상 자체에 좋아요/싫어요 표시를 하였는지 여부(좋아요 했을 경우 like:1, dislike:0 & 싫어요 했을 경우 like:0, dislike:-1)**
+_**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아요/싫어요 했는지 알려줌(좋아요 했을 경우 like:1, 싫어요 했을 경우 dislike:-1, 모두 하지 않았을 경우 0)**_
 
-**"recommended": {username}이 해당 영상이 재생목록에 올라가도 된다고 "추천"하였는지 여부(추천했을 경우 1, 추천하지 않았을 경우 -1)**
+_**"recommended", "disrecommend" -> 사용자({username})이 재생목록 내에 있는 해당 영상(listID 1의 videoID 75)를 추천했는지 여부를 알려줌. 추천했을 경우 recommend: 1, 비추천했을 경우 disrecommend:-1, 모두 하지 않았을 경우 0**_
+
+_**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추천 개수 리턴**_
 
 # 좋아요/싫어요
 
@@ -507,7 +527,7 @@ ex. /api/video/list/like/1/75/hj
 
 **<싫어요>**
 
-`[PUT]/api/video/list/dislike/{listID}/{videoID}`
+`[PUT]/api/video/list/dislike/{listID}/{videoID}/{username}`
 
 선택한 영상에 대한 현재 싫어요 수와 싫어요 수, 삭제 여부를 배열로 리턴
 
