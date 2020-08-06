@@ -471,44 +471,100 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 
 파일 정보 POST 후 버킷에 업로드된 파일 이름과 업로드 URL 리턴 -> 파일 업로드 방법은 영상 업로드 방법과 같음(PUT~)
 
+
+
+
+
 # SEARCH(검색)
 
-* **videoTitle별 검색**
+* **videoTitle별 검색(모든 영상의 정보가 있는 VIDEO테이블에서 검색. 재생목록에 추가되어 있지 않은 영상들도 검색 가능)**
 
-`[GET]/api/video/search/title/{videoTitle}`
+`[GET]/api/video/search/title/{videoTitle}/listID/{listID}/user/{username}`
 
-모든 영상 제목 중 사용자가 입력한 검색값을 가지고 있는 영상 정보 모두 리턴
+모든 영상 제목 중 사용자가 입력한 검색값을 가지고 있는 영상 정보 및 추천/비추천 정보(재생목록에 이미 추가되어 있는 영상일 경우에만) 모두 리턴
 
-**한글로 검색할 경우 검색값이 한 글자 이상이어야 함**
 
-ex. `/api/video/search/title/test`
+### "inVideoList": 해당 영상({videoID})이 현재 재생목록({listID}) 안에 이미 존재한다면 1, 존재하지 않는다면 0
+
+#
+
+ex. 재생목록에 이미 추가되어 있는 영상을 검색할 경우: `/api/video/search/title/물/listID/1/user/hj`
 
 ```json
 [
     {
-        "videoID": 78,
-        "videoTitle": "rrrrrtest",
-        "videoDesc": "this is a test",
-        "videoDate": "2020-08-06T07:05:39.000+0000",
+        "videoID": 86,
+        "videoTitle": "물",
+        "videoDesc": "물물",
+        "videoDate": "2020-08-06T04:16:28.000+0000",
         "username": "test123",
-        "uploadFileName": "test1231596687350921",
+        "uploadFileName": "test1231596687379064",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "listID": 1,
+        "like": 2,
+        "dislike": 1,
+        "recommended": 1,
+        "disrecommended": 0,
+        "recCount": 2,
+        "disrecCount": -3,
+        "inVideoList": 1
+    }
+]
+```
+
+"username": 영상 업로더, "videoPath": 영상 url
+
+_**"listID": "inVideoList"가 1이므로 현재 검색하고 있는 화면에서의 listID = 검색된 영상이 이미 추가되어 있는 재생목록의 listID**_
+
+_**"like", "dislike": 해당 영상의 전체 like, dislike 개수**_
+
+_**"recommended", "disrecommended": 검색한 현재 사용자({username})가 재생목록({listID=1}) 내에 있는 해당 영상({videoID=86})을 이미 추천했는지 비추천했는지 여부. 추천했다면 "recommended":1, "disrecommended":0 / 비추천했다면 "recommended":0, "disrecommended":-1 / 추천 or 비추천 하지 않았다면 모두 0**_
+
+_**"recCount", "disrecCount": 해당 영상의 전체 추천, 비추천 개수**_
+
+_**"inVideoList**: 이미 재생목록에 추가되어 있는 영상을 검색하였으므로 1 리턴_
+
+#
+
+ex. 현재 재생목록({listID})에 추가되어 있지 않지만 웹페이지에 업로드되어 있는 영상을 검색할 경우: `/api/video/search/title/eiffel/listID/1/user/hj`
+
+```json
+[
+    {
+        "videoID": 79,
+        "videoTitle": "Eiffel Tower in Paris",
+        "videoDesc": "love paris",
+        "videoDate": "2020-08-04T05:52:29.000+0000",
+        "username": "hye",
+        "uploadFileName": "hye1596520328116",
         "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
         "listID": 0,
-        "like": 3,
+        "like": 1,
         "dislike": 0,
         "recommended": 0,
         "disrecommended": 0,
         "recCount": 0,
-        "disrecCount": 0
-    },...
+        "disrecCount": 0,
+        "inVideoList": 0
+    }
 ]
 ```
 
--> 제목에 'test'가 들어간 모든 영상들의 정보 리턴
+"username": 영상 업로더, "videoPath": 영상 url
 
-**"listID", "recommended", "disrecommended", "recCount", "disrecCount"는 null로 간주. videoPath는 영상 url.**
+_**"listID": 현재 화면의 재생목록({listID})에 추가되어 있지 않은 영상이므로 0 리턴**_
 
-**"like", "dislike"는 해당 영상에 대한 좋아요/싫어요 수**
+_**"like", "dislike": 해당 영상의 전체 like, dislike 개수**_
+
+_**"recommended", "disrecommended", "recCount", "disrecCount": 현재 재생목록에 추가되어 있지 않은 영상이므로 모두 0 리턴**_
+
+_**"inVideoList: 현재 재생목록에 추가되어 있지 않은 영상이므로 0 리턴**_
+
+
+> "inVideoList" 값이 0: 해당 영상을 재생목록에 새로 "추가" 하여야 하므로 `[POST]/api/video/list/newList` API 사용
+
+> "inVideoList" 값이 1: 이미 재생목록에 존재하는 영상이므로 재생목록에 새롭게 추가 불가능. 따라서 해당 영상을 재생목록에서 새롭게 "추천" 하여야 하므로 `[POST]/api/video/list/like/{listID}/{videoID}/{username}` API 사용
+
 
 #
 
@@ -544,7 +600,7 @@ ex. `/api/video/list/search/name/test`
 
 **"videoID", "uploadFileName"은 null로 간주. url은 재생목록 썸네일 이미지 url.**
 
-**"like", "dislike"는 해당 재생목록(listID)에 대한 좋아요/싫어요 수
+**"like", "dislike"는 해당 재생목록(listID)에 대한 좋아요/싫어요 수**
 
 #
 
@@ -587,15 +643,15 @@ _**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추�
 
 # 좋아요/싫어요
 
-* **재생목록 내 영상에 대한 좋아요/싫어요(추천/비추천) 기능**
+* **재생목록 내 영상에 대한 추천/비추천 기능**
 
-**<좋아요>**
+**<추천>**
 
 `[POST]/api/video/list/like/{listID}/{videoID}/{username}`
 
-선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
+선택한 영상에 대한 현재 추천수와 비추천수를 배열로 리턴
 
-username이 재생목록 생성자의 username과 같을 경우, 좋아요 수 5 이상으로 set
+username이 재생목록 생성자의 username과 같을 경우, 추천수 5 이상으로 set
 
 ex. /api/video/list/like/1/75/hj
 
@@ -604,48 +660,46 @@ ex. /api/video/list/like/1/75/hj
 ```json
 [
     3,
-    -1,
-    0
+    -1
 ]
 ```
 
-리턴(좋아요+싫어요 = 3 + -1 = 2 이므로 아직 재생목록 내에 존재. 리턴된 배열의 마지막 값이 0)
+리턴
 
 #
 
-**<좋아요 취소>**
+**<추천 취소>**
 
 `[DELETE]/api/video/list/revert/like/{listID}/{videoID}/{username}`
 
-선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
+선택한 영상에 대한 현재 추천수와 비추천수를 배열로 리턴
 
 #
 
-**<싫어요>**
+**<비추천>**
 
 `[POST]/api/video/list/dislike/{listID}/{videoID}/{username}`
 
-선택한 영상에 대한 현재 싫어요 수와 싫어요 수, 삭제 여부를 배열로 리턴
+선택한 영상에 대한 현재 추천수와 비추천수를 배열로 리턴
 
-만약 좋아요 수가 4이고 싫어요 수가 -5이면, 
+만약 추천수가 4이고 비추천수가 -5이면, 
 
 ```json
 [
     4,
-    -5,
-    -1
+    -5
 ]
 ``` 
 
-리턴(좋아요+싫어요 = 4 + (-5) = -1 이므로 재생목록에서 동영상 삭제. 삭제되었다는 것을 알려주기 위해 리턴된 배열의 마지막 값이 -1)
+리턴
 
 #
 
-**<싫어요 취소>**
+**<비추천 취소>**
 
 `[DELETE]/api/video/list/revert/dislike/{listID}/{videoID}/{username}`
 
-선택한 영상에 대한 현재 좋아요 수와 싫어요 수, 삭제 여부(삭제되었을 경우 -1)를 배열로 리턴
+선택한 영상에 대한 현재 추천 수와 비추천 수를 배열로 리턴
 
 #
 
