@@ -848,7 +848,8 @@ userComment:testComment
 
 POST 전송 시 `content type: application/x-www-form-urlencoded`
 
-입력한 댓글 내용 리턴
+입력한 댓글 내용 리턴(commentID는 auto_increment이므로 POST 요청에서 보낼 필요 없음)
+
 
 ```json
 {
@@ -928,6 +929,106 @@ videoID가 86인 영상에 있는 댓글을 모두 조회
     }
 ]
 ```
+
+#
+
+### 재생목록에 대한 댓글
+
+* **재생목록 댓글 입력**
+
+`[POST]/api/list/comment`
+
+```json
+listID:2
+username:hj
+userComment:재생목록 댓글 댓글 댓글
+```
+
+POST 전송 시 `content type: application/x-www-form-urlencoded`
+
+입력한 댓글 내용 리턴(commentID는 auto_increment이므로 POST 요청에서 보낼 필요 없음)
+
+```json
+{
+    "commentID": 6,
+    "listID": 2,
+    "userComment": "재생목록 댓글 댓글 댓글",
+    "username": "hj",
+    "commentDate": null
+}
+```
+
+commentDate는 DB에는 제대로 저장되어 있음.(조회 시 올바른 시간 값 조회)
+
+#
+
+* **재생목록 댓글 수정**
+
+`[PUT]/api/list/comment/update/{commentID}/{listID}/{username}`
+
+댓글 내용("userComment")만 수정 가능. 댓글 수정 날짜는 백엔드에서 삽입.
+
+ex. `/api/list/comment/update/6/2/hj`
+
+```json
+userComment:수정수정수정수정
+```
+
+PUT 전송 시 `content type: application/x-www-form-urlencoded`
+
+수정된 댓글 내용 리턴(commentID는 auto_increment이므로 POST 요청에서 보낼 필요 없음)
+
+```json
+{
+    "commentID": 3,
+    "videoID": 86,
+    "userComment": "댓글수정했음2",
+    "username": "hj",
+    "commentDate": "2020-08-07T04:27:06.000+0000"
+}
+```
+#
+
+* **재생목록 댓글 삭제**
+
+`[DELETE]/api/list/comment/delete/{commentID}/{listID}/{username}`
+
+삭제가 완료되면 String 타입의 "deleted" 리턴
+
+#
+
+* **각 재생목록에 대한 댓글 조회**
+
+`[GET]/api/list/comment/listID/{listID}`
+
+각 videoID별 댓글을 commentID순으로 조회(**사용자가 댓글 수정 시 작성 시간이 수정되므로 시간순은 아닐 수도 있음**)
+
+ex. `/api/list/comment/listID/2`
+
+listID가 2인 재생목록에 있는 댓글을 모두 조회
+
+```json
+[
+    {
+        "commentID": 3,
+        "listID": 2,
+        "userComment": "댓글댓글",
+        "username": "hj",
+        "commentDate": "2020-08-07T06:49:15.000+0000"
+    },
+    {
+        "commentID": 4,
+        "listID": 2,
+        "userComment": "재생목록 댓글 댓글 댓글",
+        "username": "hj",
+        "commentDate": "2020-08-07T06:50:58.000+0000"
+    },...
+]
+```
+
+
+
+
 
 
 
