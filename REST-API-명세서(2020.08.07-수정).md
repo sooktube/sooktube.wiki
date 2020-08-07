@@ -183,34 +183,37 @@ response status가 200OK이면 버킷에 업로드 완료
 
 #
 
-* **VideoID별 영상 URL 및 정보 불러오기**
+* **VideoID별 영상 URL 및 정보 불러오기(사용자가 해당 영상을 좋아요/싫어요 했는지 여부 포함)**
 
-`[GET]/api/video/desc/url/ID/{videoID}`
+`[GET]/api/video/desc/url/ID/{videoID}/{username}`
 
-ex. `/api/video/desc/url/ID/3` -> videoID가 3인 영상 URL 및 정보 리턴
+ex. `/api/video/desc/url/ID/86/hj` -> videoID가 86인 영상 URL 및 정보 리턴
 
 ```json
 {
-    "videoID": 78,
-    "videoTitle": "rrrrrtest",
-    "videoDesc": "this is a test",
-    "videoDate": "2020-08-06T07:05:39.000+0000",
+    "videoID": 86,
+    "videoTitle": "물",
+    "videoDesc": "물물",
+    "videoDate": "2020-08-06T04:16:28.000+0000",
     "username": "test123",
-    "uploadFileName": "test1231596687350921",
-    "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
+    "uploadFileName": "test1231596687379064",
+    "videoPath": "https://storage.googleapis.com/soktube.appspot.com...",
     "listID": 0,
-    "like": 3,
+    "like": 1,
     "dislike": 0,
     "recommended": 0,
     "disrecommended": 0,
     "recCount": 0,
-    "disrecCount": 0
-} 
+    "disrecCount": 0,
+    "inVideoList": 0
+}
 ```
 
 영상 접근 URL은 videoPath로 리턴
 
-"like", "dislike": 해당 videoID에 대한 전체 좋아요/싫어요 개수
+_**"like", "dislike": 사용자({username})이 해당 영상({videoID})에 대해 좋아요 / 싫어요 표시를 하였는지 여부**_
+
+> 좋아요 했을 경우 like:1 / dislike:0, 싫어요 했을 경우 like:0 / dislike:-1, 모두 하지 않았을 경우 0
 
 _"listID", "recommended", "disrecommended", "recCount", "disrecCount"는 null으로 생각_
 
@@ -275,9 +278,9 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 # VIDEOLIST(재생목록)
 
-* **모든 재생목록 표시(_DB에 저장되어 있는 정보[제목, 설명 등]만 표시_)**
+* **모든 재생목록 표시(_DB에 저장되어 있는 정보[제목, 설명 등]만 표시 및 사용자 좋아요/싫어요 여부 표시_)**
 
-`[GET]/api/video/list`
+`[GET]/api/video/list/{username}`
 
 ```json
 [
@@ -289,47 +292,74 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
         "username": "test123",
         "isPublic": 0,
         "thumbnail": "test1231596522745278",
-        "like": 3,
+        "like": 1,
         "dislike": 0,
         "url": "https://storage.googleapis.com/soktube.appspot.com/...",
         "uploadFileName": null
-    },...
+    },
+...
+,
+    {
+        "listID": 11,
+        "videoID": 0,
+        "listName": "Gogh",
+        "listDesc": "wowwowwow",
+        "username": "hye",
+        "isPublic": 1,
+        "thumbnail": "hye1596775438014",
+        "like": 0,
+        "dislike": -1,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "uploadFileName": null
+    }
 ]
 ```
 
-**"videoID", "uploadFileName"은 null이라 간주. username은 재생목록 최초 생성자의 username. url은 재생목록 썸네일 이미지 url**
+**"videoID", "uploadFileName"은 null이라 간주. username은 재생목록 최초 생성자의 username. url은 각 재생목록 썸네일 이미지 url**
 
-**"like", "dislike": 해당 재생목록에 대한 좋아요/싫어요 개수**
+_**"like", "dislike": 사용자({username})이 해당 영상({videoID})에 대해 좋아요 / 싫어요 표시를 하였는지 여부**_
+
+> 좋아요 했을 경우 like:1 / dislike:0, 싫어요 했을 경우 like:0 / dislike:-1, 모두 하지 않았을 경우 0
  
 
 #
 
 * **DB에 저장되어 있는 재생목록 정보**
 
-`[GET]/api/videolist/desc/thumbnail/{listID}`
+`[GET]/api/videolist/desc/thumbnail/{listID}/{username}`
+
+ex. `/api/videolist/desc/thumbnail/11/hj`
 
 ```json
 [
     {
-        "listID": 2,
+        "listID": 11,
         "videoID": 0,
-        "listName": "test",
-        "listDesc": "test",
-        "username": "hj",
-        "isPublic": 0,
-        "thumbnail": "test1231596522745278",
+        "listName": "Gogh",
+        "listDesc": "wowwowwow",
+        "username": "hye",
+        "isPublic": 1,
+        "thumbnail": "hye1596775438014",
         "like": 0,
-        "dislike": 0,
-        "url": null,
+        "dislike": -1,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
         "uploadFileName": null
     }
 ]
 ```
 
+**"videoID", "uploadFileName"은 null이라 간주. username은 재생목록 최초 생성자의 username. url은 각 재생목록 썸네일 이미지 url**
 
 DB에 저장되어 있는 재생목록 내 영상의 모든 정보(제목, 생성자 등) 리턴
 
+_**"like", "dislike": 사용자({username})이 해당 영상({videoID})에 대해 좋아요 / 싫어요 표시를 하였는지 여부**_
+
+> 좋아요 했을 경우 like:1 / dislike:0, 싫어요 했을 경우 like:0 / dislike:-1, 모두 하지 않았을 경우 0
+
+
 #
+
+
 
 * **각 재생목록에 저장되어 있는 "모든" 동영상 접근 URL 목록 및 영상(이름, 설명, 생성날짜 등)**
 
