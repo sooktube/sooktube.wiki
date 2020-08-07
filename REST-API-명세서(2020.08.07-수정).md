@@ -10,6 +10,8 @@
 
 * [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.07-%EC%88%98%EC%A0%95)#좋아요싫어요)
 
+* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.07-%EC%88%98%EC%A0%95)#comments)
+
 
 # USER
 
@@ -799,6 +801,103 @@ ex. `/api/like/dislike/count/videoID/78`
 
 리턴 배열(int[2])에서 index 0은 like 개수, index 1은 dislike 개수
 
+
+# COMMENTS
+
+### 영상 자체에 대한 댓글
+
+* **영상 댓글 입력**
+
+`[POST]/api/video/comment`
+
+```json
+videoID:86
+username:hye
+userComment:testComment
+```
+
+POST 전송 시 `content type: application/x-www-form-urlencoded`
+
+입력한 댓글 내용 리턴
+
+```json
+{
+    "commentID": 4,
+    "videoID": 86,
+    "userComment": "testComment",
+    "username": "hye",
+    "commentDate": null
+}
+```
+
+commentDate는 DB에는 제대로 저장되어 있음.(조회 시 올바른 시간 값 조회)
+
+#
+
+* **영상 댓글 수정**
+
+`[PUT]/api/video/comment/update/{commentID}/{videoID}/{username}`
+
+댓글 내용("userComment")만 수정 가능. 댓글 수정 날짜는 백엔드에서 삽입.
+
+ex. `/api/video/comment/update/3/86/hj`
+
+```json
+userComment:댓글수정했음2
+```
+
+PUT 전송 시 `content type: application/x-www-form-urlencoded`
+
+수정된 댓글 내용 리턴
+
+```json
+{
+    "commentID": 3,
+    "videoID": 86,
+    "userComment": "댓글수정했음2",
+    "username": "hj",
+    "commentDate": "2020-08-07T04:27:06.000+0000"
+}
+```
+
+#
+
+* **영상 댓글 삭제**
+
+`[DELETE]/api/video/comment/delete/{commentID}/{videoID}/{username}`
+
+삭제가 완료되면 String 타입의 "deleted" 리턴
+
+#
+
+* **영상별(videoID별) 댓글 조회**
+
+`[GET]/api/video/comment/videoID/{videoID}`
+
+각 videoID별 댓글을 commentID순으로 조회(**사용자가 댓글 수정 시 작성 시간이 수정되므로 시간순은 아닐 수도 있음**)
+
+ex. `/api/video/comment/videoID/86`
+
+videoID가 86인 영상에 있는 댓글을 모두 조회
+
+```json
+[
+    {
+        "commentID": 3,
+        "videoID": 86,
+        "userComment": "댓글댓글댓글대댓글 ",
+        "username": "hj",
+        "commentDate": "2020-08-07T04:27:06.000+0000"
+    },
+    {
+        "commentID": 4,
+        "videoID": 86,
+        "userComment": "testComment",
+        "username": "hye",
+        "commentDate": "2020-08-07T04:47:19.000+0000"
+    }
+]
+```
 
 
 
