@@ -1,16 +1,37 @@
+# 수정/추가된 API
+
+## 2020.08.08 기준, ctrl+F로 명세서 내에서 검색하면 자세한 설명 확인 가능
+
+* `[GET]/api/video/list/by/username/{username}`: username별 재생목록 불러오기
+
+* `[PUT]/api/video/list/update/{listID}` :재생목록 내용(이름, 제목 등) 수정
+
+* `[DELETE]/api/video/list/delete/{listID}`: 재생목록 삭제
+
+* `[GET]/api/liked/video/byUsername/{username}`: username이 좋아요한 영상 목록
+
+* `[GET]/api/disliked/video/byUsername/{username}`: username이 싫어요한 영상 목록
+
+* `[GET]/api/liked/list/byUser/{username}`: username이 좋아요한 재생목록 목록
+
+* `[GET]/api/disliked/list/byUser/{username}`: username이 싫어요한 재생목록 목록
+
+* `[GET]/api/video/list/recommended/byUser/{username}`: username이 추천한 재생목록 내 영상 목록(해당 재생목록 정보 포함)
+
+
 # API목록
 
-* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.07-%EC%88%98%EC%A0%95)#user)
+* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#user)
 
-* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.07-%EC%88%98%EC%A0%95)#video)
+* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#video)
 
-* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.07-%EC%88%98%EC%A0%95)#videolist재생목록)
+* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#videolist재생목록)
 
-* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.07-%EC%88%98%EC%A0%95)#search검색)
+* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#search검색)
 
-* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.07-%EC%88%98%EC%A0%95)#좋아요싫어요)
+* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#좋아요싫어요)
 
-* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.07-%EC%88%98%EC%A0%95)#comments)
+* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#comments)
 
 
 # USER
@@ -359,6 +380,32 @@ _**"like", "dislike": 사용자({username})이 해당 영상({videoID})에 대�
 
 #
 
+* **username별 재생목록 불러오기(해당 사용자가 생성한 재생목록)**
+
+`[GET]/api/video/list/by/username/{username}`
+
+```json
+[
+    {
+        "listID": 1,
+        "videoID": 0,
+        "listName": "test",
+        "listDesc": "test",
+        "username": "test123",
+        "isPublic": 0,
+        "thumbnail": "test1231596522745278",
+        "like": 3,
+        "dislike": 0,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "uploadFileName": null
+    },
+```
+
+**재생목록 자체의 정보만 불러오므로 "videoID", "uploadFileName"은 null로 간주**
+
+**"like", "dislike"는 해당 재생목록 자체의 전체 좋아요/싫어요 수, "url"은 재생목록 썸네일 이미지 url**
+
+#
 
 
 * **각 재생목록에 저장되어 있는 "모든" 동영상 접근 URL 목록 및 영상(이름, 설명, 생성날짜 등)**
@@ -502,6 +549,57 @@ listInfo 테이블(listID, listName, listDesc, isPublic)에 각 재생목록에 
 
 
 파일 정보 POST 후 버킷에 업로드된 파일 이름과 업로드 URL 리턴 -> 파일 업로드 방법은 영상 업로드 방법과 같음(PUT~)
+
+
+#
+
+* **재생목록 내용(이름, 제목 등) 수정**
+
+`[PUT]/api/video/list/update/{listID}`
+
+재생목록 최초 생성자만 수정 가능
+
+**postman/arc에서 PUT 호출 시 수정할 데이터의 content type: application/x-www-form-urlencoded**
+
+ex. /api/video/list/update/6
+
+```json
+listName:수정수정
+listDesc:수정수정
+thumbnail:test1231596522745278
+isPublic:0
+```
+
+**listName, listDesc, thumbnail, isPublic값은 PUT 요청 시 모두 보내야함**
+
+[
+    {
+        "listID": 6,
+        "videoID": 0,
+        "listName": "수정수정",
+        "listDesc": "수정수정",
+        "username": "hj",
+        "isPublic": 0,
+        "thumbnail": "test1231596522745278",
+        "like": 0,
+        "dislike": 0,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "uploadFileName": null
+    }
+]
+
+수정된 결과 리턴. "url"은 수정된 썸네일 파일의 이미지 url
+
+#
+
+
+* **재생목록 삭제**
+
+`[DELETE]/api/video/list/delete/{listID}`
+
+삭제 완료 시 String 타입의 "deleted" 리턴
+
+#
 
 
 
@@ -830,6 +928,199 @@ ex. `/api/like/dislike/count/videoID/78`
 해당 listID에 대한 좋아요, 싫어요 개수를 배열로 리턴
 
 리턴 배열(int[2])에서 index 0은 like 개수, index 1은 dislike 개수
+
+#
+
+* **username이 좋아요한 영상 목록**
+
+`[GET]/api/liked/video/byUsername/{username}`
+
+{username}이 좋아요한 영상의 정보 리턴
+
+ex. `/api/liked/video/byUsername/hj`
+
+```json
+[
+    {
+        "videoID": 78,
+        "videoTitle": "rrrrrtest",
+        "videoDesc": "this is a test",
+        "videoDate": "2020-08-06T07:05:39.000+0000",
+        "username": "test123",
+        "uploadFileName": "test1231596687350921",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.co...",
+        "listID": 0,
+        "like": 3,
+        "dislike": 0,
+        "recommended": 0,
+        "disrecommended": 0,
+        "recCount": 0,
+        "disrecCount": 0,
+        "inVideoList": 0
+    },
+    {
+        "videoID": 79,
+        "videoTitle": "Eiffel Tower in Paris",
+        "videoDesc": "love paris",
+        "videoDate": "2020-08-04T05:52:29.000+0000",
+        "username": "hye",
+        "uploadFileName": "hye1596520328116",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "listID": 0,
+        "like": 1,
+        "dislike": 0,
+        "recommended": 0,
+        "disrecommended": 0,
+        "recCount": 0,
+        "disrecCount": 0,
+        "inVideoList": 0
+    },...
+]
+```
+
+_**"listID", "recommended", "disrecommended", "recCount", "disrecCount", "inVideoList"는 null로 간주**_
+
+> "like", "dislike"는 해당 영상의 총 좋아요/싫어요 개수
+
+> "videoPath"는 해당 영상의 링크
+
+> "username"은 영상 업로더의 username
+
+#
+
+* **username이 싫어요한 영상 목록**
+
+`[GET]/api/disliked/video/byUsername/{username}`
+
+{username}이 싫어요한 영상의 정보 리턴
+
+_**"listID", "recommended", "disrecommended", "recCount", "disrecCount", "inVideoList"는 null로 간주**_
+
+> "like", "dislike"는 해당 영상의 총 좋아요/싫어요 개수
+
+> "videoPath"는 해당 영상의 링크
+
+> "username"은 영상 업로더의 username
+
+#
+
+
+* username이 좋아요한 재생목록 목록
+
+`[GET]/api/liked/list/byUser/{username}`
+
+{username}이 좋아요를 누른 재생목록의 정보 리턴
+
+ex. `/api/liked/list/byUser/test123`
+
+```json
+[
+    {
+        "listID": 1,
+        "videoID": 0,
+        "listName": "test",
+        "listDesc": "test",
+        "username": "test123",
+        "isPublic": 0,
+        "thumbnail": "test1231596522745278",
+        "like": 3,
+        "dislike": 0,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "uploadFileName": null
+    },
+    {
+        "listID": 3,
+        "videoID": 0,
+        "listName": "test",
+        "listDesc": "test",
+        "username": "hj",
+        "isPublic": 0,
+        "thumbnail": "test1231596522970645",
+        "like": 2,
+        "dislike": 2,
+        "url": "https://storage.googleapis.com/soktube.appspot.com...",
+        "uploadFileName": null
+    }
+]
+```
+
+_**"videoID", "uploadFileName"은 null로 간주**_
+
+> "like", "dislike"는 해당 재생목록의 총 좋아요/싫어요 개수
+
+> "url"는 해당 재생목록 썸네일 이미지 링크
+
+> "username"은 해당 재생목록 최초 생성자
+
+#
+
+
+* **username이 싫어요한 재생목록 목록**
+
+`[GET]/api/disliked/list/byUser/{username}`
+
+_**"videoID", "uploadFileName"은 null로 간주**_
+
+> "like", "dislike"는 해당 재생목록의 총 좋아요/싫어요 개수
+
+> "url"는 해당 재생목록 썸네일 이미지 링크
+
+> "username"은 해당 재생목록 최초 생성자
+
+
+
+* **username이 추천한 재생목록 내 영상 목록(해당 재생목록 정보 포함)**
+
+`[GET]/api/video/list/recommended/byUser/{username}`
+
+{username}이 "추천"한 재생목록 내 영상 목록
+
+ex. `/api/video/list/recommended/byUser/test123`
+
+username test123이 추천한 영상 목록(각 재생목록에 대한 정보 포함)
+
+```json
+[
+    {
+        "listID": 1,
+        "listName": "test",
+        "listDesc": "test",
+        "listUsername": "test123",
+        "isPublic": 0,
+        "thumbnail": "test1231596522745278",
+        "listLike": 3,
+        "listDislike": 0,
+        "url": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "videoID": 78,
+        "videoTitle": "rrrrrtest",
+        "videoDesc": "this is a test",
+        "videoDate": "2020-08-06T07:05:39.000+0000",
+        "videoUsername": "test123",
+        "uploadFileName": "test1231596687350921",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "videoLike": 3,
+        "videoDislike": 0,
+        "recCount": 10,
+        "disrecCount": 0
+    },...
+]
+```
+
+### 리턴값 중 "listID" ~ "url"은 재생목록에 대한 정보
+
+_**"listUsername": 해당 재생목록 최초 생성자의 username**_
+
+_**"listLike", "listDislike": 해당 재생목록의 전체 좋아요/싫어요 수, "url": 해당 재생목록 썸네일 이미지**_
+
+### 리턴값 중 "videoID" ~ "disrecCount"는 영상에 대한 정보
+
+_**"videoUsername": 해당 영상 업로더의 username**_
+
+_**"videoLike", "videoDislike": 해당 영상의 전체 좋아요/싫어요 수(**_**추천/비추천과 다름**_**)**_
+
+_**"videoPath": 해당 영상의 링크**_
+
+_**"recCount", "disrecCount": 해당 재생목록(listID) 안에 있는 영상(videoID)의 총 추천/비추천 수. recCount는 양수, disrecCount는 음수로 표현되어 있음.**_
 
 
 # COMMENTS
