@@ -1,6 +1,6 @@
 # 수정/추가된 API
 
-## 2020.08.08 기준, ctrl+F로 명세서 내에서 검색하면 자세한 설명 확인 가능
+## 2020.08.09 기준, ctrl+F로 명세서 내에서 검색하면 자세한 설명 확인 가능
 
 * `[GET]/api/video/list/by/username/{username}`: username별 재생목록 불러오기
 
@@ -18,18 +18,30 @@
 
 * `[GET]/api/video/list/recommended/byUser/{username}`: username이 추천한 재생목록 내 영상 목록(해당 재생목록 정보 포함)
 
+#
+
+* `[POST]/api/register/local`: 프로필 사진 포함한 회원가입
+
+* `[GET]/api/user/profile/picture/{username}`: 사용자 프로필 사진 url 불러오기
+
+* `[GET]/api/user/info/{username}`: 사용자 정보 불러오기
+
+* `[PUT]/api/user/update/info/{userID}`: 사용자 정보 수정
+
+* `[DELETE]/api/user/delete/{username}`: 사용자 정보 삭제
+
 
 # API목록
 
-* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#user)
+* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#user)
 
-* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#video)
+* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#video)
 
-* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#videolist재생목록)
+* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#videolist재생목록)
 
-* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#search검색)
+* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#search검색)
 
-* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#좋아요싫어요)
+* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#좋아요싫어요)
 
 * [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#comments)
 
@@ -40,16 +52,74 @@
 
 `[POST]/api/register/local`
 
+아이디, 닉네임(username), 비밀번호, 프로필 사진 파일 이름(입력하지 않으면 자동으로 기본 이미지 삽입) 입력. userID는 user테이블의 primary key
+
+> 기본 프로필 이미지
+
+> <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" width="100" height="100">
+
+결과:
+
+_ex. 사용자가 자신만의 프로필 사진을 선택했을 경우 -> "profilepic"에 사용자가 선택한 파일 이름 POST_
+
 ```json
 {
-   "userID":"test",
-   "username":"test1",
-   "password":"pwd"
+   "userID":"profile",
+   "username":"profileHJ",
+   "password":"pwd",
+   "profilepic":"cat"
 }
 ```
 
-과 같이 아이디, 닉네임(username), 비밀번호 입력. userID는 user테이블의 primary key
-# 
+결과:
+
+```json
+{
+    "username": "profileHJ",
+    "userID": "profile",
+    "profilepic": "profileHJcatPROFILE",
+    "picpath": "https://storage.googleapis.com/soktube.appspot.com/profileHJcatPROFILE?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=soktube%40appspot.gserviceaccount.com%2F20200809%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20200809T135053Z&X-Goog-Expires=900&X-Goog-SignedHeaders=content-type%3Bhost&X-Goog-Signature=83408b415f327ee7e0a8380fd4455d07c5e95c6eac4c54b512fda3c4b80662366a43bfd5585891e7d8bb5c97a3e2c3c282a25361eef6e53a789f5b55e1d3d3b2b345d289cc2695d68d5b5e2f73f3d836c07e31ac3a8d6d8597e2acc03968f7318624add192b76eae2b4b3fdd0350da964cec9f1106365d3fef8604158e810a1edfa83cf87776e31830c3c1a2ba95e7e5a8c2a4d554c523bc33f39c294a0ec81e63f488453555b105819b276b8f4c9947b17ca20a803b08e8c0bb5f13040c08ee19b17920a67038b19a9c17690960a47560305c2aa66d22ed6b3057dd81b8276d42d749498100bdc6ce2058ee17de3d8acc10828c80e24b63a972cc26e7869cc5"
+}
+```
+
+**"picpath"에서 GCS 버킷에 접근 가능한 url 리턴**
+
+> `[PUT]{/api/video/createURL에서 받은 URL}`
+
+> postman에서 확인할 경우: [PUT] 및 URL 입력 후 body -> binary 선택 및 원하는 동영상 파일 선택 -> send
+
+> response status가 200OK이면 버킷에 업로드 완료
+
+이후 위와 같이 버킷에 프로필 사진 업로드
+
+_ex. 사용자가 프로필 사진을 선택하지 않았을 경우 -> "profilepic"에 "defaultProfile.jpeg" POST
+
+```json
+{
+   "userID":"noprofile",
+   "username":"noprofile",
+   "password":"pwd",
+   "profilepic":"defaultProfile.jpeg"
+}
+```
+
+결과:
+
+```json
+{
+    "username": "noprofile",
+    "userID": "noprofile",
+    "profilepic": "defaultProfile.jpeg",
+    "picpath": "https://storage.googleapis.com/soktube.appspot.com/defaultProfile.jpeg?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=soktube%40appspot.gserviceaccount.com%2F20200809%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20200809T135645Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=0688aa915f15ae4b9c7247b9452ee323ba5895812056e437e827361d4ced7ec7f9c419770bce95b0a88729f46b1035f4ce11c0d6d1e81bbb30ad421bcd9e13e5b54b031c4204636de8f23cda7867aedb2917129649fdf56b8343865884f5d6be5d20f6ccf3e897d680fa90f7d827e1086d61d5b94f1b3fe0e3e027b41eca11902793be8d49cca3119474ed639eadf26df4f69d942b95eb0c0b2a15295e653b2a76863edc5678562a3b0904248aca570aa90daf2b4bd0fd7e1feb54b5c55c20dc93ca990e7fb40acc35925990bfb50434b6df9db1cadc6da51afb0f263db4cbeac43f39ee7b35002d75880966dec9270f063fa313e485d865752e539fd6d8a6b7"
+}
+```
+
+**"picpath"에 주소가 반환되지만 기본 프로필 사진은 이미 버킷에 업로드되어 있으므로 사용할 필요 없음**
+
+#
+
+
+
 
 * **로그인**
 
@@ -117,6 +187,91 @@ arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 �
 로그인 시 발급받은 jwt 토큰을 헤더에 실어 보내면 현재 로그인한 사용자의 username 리턴
 
 arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 방법 -> Header name:authorization / Header Value: Bearer {발급받은 토큰}
+
+#
+
+* **사용자 프로필 사진 url 불러오기**
+
+`[GET]/api/user/profile/picture/{username}`
+
+{username}에 따라 사용자 프로필 사진 링크 String으로 리턴
+
+#
+
+* **사용자 정보 불러오기**
+
+`[GET]/api/user/info/{username}`
+
+{username}에 따라 사용자 정보 리턴
+
+ex. /api/user/info/noprofile
+
+```json
+{
+    "username": "noprofile",
+    "password": "$2a$10$jAFKKaAXZafhKH1/LKhruuCqIoWRLUpNUuDDSTSryzTKZdjVaRz4C",
+    "userID": "noprofile",
+    "profilepic": "defaultProfile.jpeg",
+    "picpath": "https://storage.googleapis.com/soktube.appspot.com/defaultProfile.jpeg..."
+}
+```
+
+**"picpath": 사용자 프로필 이미지 url**
+
+# 
+
+* **사용자 정보 수정**
+
+`[PUT]/api/user/update/info/{userID}`
+
+사용자 정보(username, 비밀번호, 프로필 사진) 수정 가능. **userID는 수정 불가**
+
+{userID}별 수정할 정보 PUT
+
+ex. `/api/user/update/info/profile`
+
+``json
+{
+    "username":"updated1",
+    "password":"password",
+    "profilepic":"defaultProfile.jpeg" 
+}
+```
+
+결과: 
+
+```json
+{
+    "username": "updated1",
+    "password": "$2a$10$k/poqlYNMrrSUNxeN1eU2ePSFDxFRYKqtJk5BKGAD9U/RO6M7gZGm",
+    "userID": "profile",
+    "profilepic": "defaultProfile.jpeg",
+    "picpath": "https://storage.googleapis.com/soktube.appspot.com/defaultProfile.jpeg?X-..."
+}
+```
+
+**"picpath"에서 GCS 버킷에 접근 가능한 url 리턴**
+
+> `[PUT]{/api/video/createURL에서 받은 URL}`
+
+> postman에서 확인할 경우: [PUT] 및 URL 입력 후 body -> binary 선택 및 원하는 동영상 파일 선택 -> send
+
+> response status가 200OK이면 버킷에 업로드 완료
+
+**사용자가 기본 프로필 사진을 새로운 프로필 사진으로 수정했을 경우, "profilepic":"defaultProfile.jpeg"으로 `PUT` 요청, 리턴값의 "picpath"는 무시**
+
+#
+
+* **사용자 정보 삭제**
+
+`[DELETE]/api/user/delete/{username}`
+
+username에 따라 사용자 정보 삭제
+
+삭제 완료 후 String "deleted" 리턴
+
+
+# 
 
 
 # REPORT(신고)
