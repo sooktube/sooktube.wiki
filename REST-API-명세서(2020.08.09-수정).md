@@ -204,7 +204,7 @@ arc/postman으로 API 호출 결과 보고자 할 때 토큰 실어 보내는 �
 
 {username}에 따라 사용자 정보 리턴
 
-ex. /api/user/info/noprofile
+ex. `/api/user/info/noprofile`
 
 ```json
 {
@@ -230,7 +230,7 @@ ex. /api/user/info/noprofile
 
 ex. `/api/user/update/info/profile`
 
-``json
+```json
 {
     "username":"updated1",
     "password":"password",
