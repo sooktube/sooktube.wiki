@@ -97,6 +97,8 @@ _ex. 사용자가 자신만의 프로필 사진을 선택했을 경우 -> "profi
 
 _ex. 사용자가 프로필 사진을 선택하지 않았을 경우 -> "profilepic"에 "defaultProfile.jpeg" POST
 
+> 사용자가 기본 프로필 사진을 선택하여 profilepic에 다른 파일 이름을 입력하지 않았더라도 서버에 보내는 POST 요청에는 "profilepic":"defaultProfile.jpeg"이 포함되어 있어야 함.(profilepic 없이 POST 요청 X) 
+
 ```json
 {
    "userID":"noprofile",
