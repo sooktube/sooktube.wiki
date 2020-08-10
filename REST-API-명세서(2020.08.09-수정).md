@@ -18,6 +18,9 @@
 
 * `[GET]/api/video/list/recommended/byUser/{username}`: username이 추천한 재생목록 내 영상 목록(해당 재생목록 정보 포함)
 
+* `[GET]/api/video/desc/url/user/{username}`: username별 영상 URL 및 영상 정보 불러오기
+
+
 #
 
 * `[POST]/api/register/local`: 프로필 사진 포함한 회원가입
@@ -424,6 +427,7 @@ ex. `/api/video/getVideobyUser/test123` -> username이 test123인 사용자가 �
     },
 ...
 ]
+```
 
 **"listID", "recommended", "disrecommended", "recCount", "disrecCount", "inVideoList"는 null로 간주**
 
