@@ -401,7 +401,33 @@ _"listID", "recommended", "disrecommended", "recCount", "disrecCount"는 null으
 
 각 username에 대한 영상 접근 URL 및 영상 정보를 리턴
 
-ex. `/api/video/getVideobyUser/hj` -> username이 hj인 사용자가 업로드한 모든 영상정보 및 URL 리턴(URL은 videoPath 형태로 리턴)
+ex. `/api/video/getVideobyUser/test123` -> username이 test123인 사용자가 업로드한 모든 영상정보 및 URL 리턴(URL은 videoPath 형태로 리턴)
+
+```json
+[
+    {
+        "videoID": 86,
+        "videoTitle": "물",
+        "videoDesc": "물물",
+        "videoDate": "2020-08-06T04:16:28.000+0000",
+        "username": "test123",
+        "uploadFileName": "test1231596687379064",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
+        "listID": 0,
+        "like": 2,
+        "dislike": 1,
+        "recommended": 0,
+        "disrecommended": 0,
+        "recCount": 0,
+        "disrecCount": 0,
+        "inVideoList": 0
+    },
+...
+]
+
+**"listID", "recommended", "disrecommended", "recCount", "disrecCount", "inVideoList"는 null로 간주**
+
+**"like", "dislike": 해당 영상의 총 좋아요/싫어요 수**
 
 
 #
