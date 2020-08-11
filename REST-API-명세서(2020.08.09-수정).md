@@ -1387,7 +1387,7 @@ PUT 전송 시 `content type: application/x-www-form-urlencoded`
 
 ex. `/api/video/comment/videoID/86`
 
-videoID가 86인 영상에 있는 댓글을 모두 조회
+videoID가 86인 영상에 있는 댓글을 모두 조회(사용자 프로필 사진 url 포함)
 
 ```json
 [
@@ -1396,17 +1396,21 @@ videoID가 86인 영상에 있는 댓글을 모두 조회
         "videoID": 86,
         "userComment": "댓글댓글댓글대댓글 ",
         "username": "hj",
-        "commentDate": "2020-08-07T04:27:06.000+0000"
+        "commentDate": "2020-08-07T04:27:06.000+0000",
+        "profileUrl": "https://storage.googleapis.com/soktube.appspot.com/.."
     },
     {
         "commentID": 4,
         "videoID": 86,
         "userComment": "testComment",
         "username": "hye",
-        "commentDate": "2020-08-07T04:47:19.000+0000"
+        "commentDate": "2020-08-07T04:47:19.000+0000",
+        "profileUrl": "https://storage.googleapis.com/soktube.appspot.com/.."
     }
 ]
 ```
+
+"profileUrl": 사용자의 프로필 사진 이미지 url
 
 #
 
@@ -1483,7 +1487,7 @@ PUT 전송 시 `content type: application/x-www-form-urlencoded`
 
 ex. `/api/list/comment/listID/2`
 
-listID가 2인 재생목록에 있는 댓글을 모두 조회
+listID가 2인 재생목록에 있는 댓글을 모두 조회(사용자의 프로필 사진 url 포함)
 
 ```json
 [
@@ -1492,18 +1496,20 @@ listID가 2인 재생목록에 있는 댓글을 모두 조회
         "listID": 2,
         "userComment": "댓글댓글",
         "username": "hj",
-        "commentDate": "2020-08-07T06:49:15.000+0000"
+        "commentDate": "2020-08-07T06:49:15.000+0000",
+        "profileUrl": "https://storage.googleapis.com/soktube.appspot.com/.."
     },
     {
         "commentID": 4,
         "listID": 2,
         "userComment": "재생목록 댓글 댓글 댓글",
         "username": "hj",
-        "commentDate": "2020-08-07T06:50:58.000+0000"
-    },...
-]
+        "commentDate": "2020-08-07T06:50:58.000+0000",
+        "profileUrl": "https://storage.googleapis.com/soktube.appspot.com/..."
+    },
 ```
 
+"profileUrl": 사용자의 프로필 사진 이미지 url
 
 
 
