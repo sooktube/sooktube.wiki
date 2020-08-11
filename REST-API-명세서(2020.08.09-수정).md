@@ -305,18 +305,6 @@ username에 따라 사용자 정보 삭제
 # 
 
 
-# REPORT(신고)
-
-* **재생목록 신고**
-
-`[POST]/api/report/videolist`
-
-현재 로그인한 사용자의 userID, 사용자가 선택한 재생목록의 listID를 받아 신고 정보 DB에 입력
-
-**(listID,userID)는 HATE 테이블의 unique index이므로 같은 내용의 (listID,userID)는 DB에 삽입 불가능**
-
-arc/postman으로 API 결과 확인할 경우 -> **body content type: application/x-www-form-urlencoded**
-
 
 # VIDEO
 
