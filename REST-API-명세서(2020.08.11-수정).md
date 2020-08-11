@@ -42,17 +42,17 @@
 
 # API목록
 
-* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#user)
+* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#user)
 
-* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#video)
+* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#video)
 
-* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#videolist재생목록)
+* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#videolist재생목록)
 
-* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#search검색)
+* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#search검색)
 
-* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.09-%EC%88%98%EC%A0%95)#좋아요싫어요)
+* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#좋아요싫어요)
 
-* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.08-%EC%88%98%EC%A0%95)#comments)
+* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#comments)
 
 
 # USER
