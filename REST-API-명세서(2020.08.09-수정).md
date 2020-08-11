@@ -88,7 +88,7 @@ _ex. 사용자가 자신만의 프로필 사진을 선택했을 경우 -> "profi
 {
     "username": "profileHJ",
     "userID": "profile",
-    "profilepic": "profileHJcatPROFILE",
+    "profilepic": "PROFILEcat134115536345",
     "picpath": "https://storage.googleapis.com/soktube.appspot.com/profileHJcatPROFILE?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=soktube%40appspot.gserviceaccount.com%2F20200809%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20200809T135053Z&X-Goog-Expires=900&X-Goog-SignedHeaders=content-type%3Bhost&X-Goog-Signature=83408b415f327ee7e0a8380fd4455d07c5e95c6eac4c54b512fda3c4b80662366a43bfd5585891e7d8bb5c97a3e2c3c282a25361eef6e53a789f5b55e1d3d3b2b345d289cc2695d68d5b5e2f73f3d836c07e31ac3a8d6d8597e2acc03968f7318624add192b76eae2b4b3fdd0350da964cec9f1106365d3fef8604158e810a1edfa83cf87776e31830c3c1a2ba95e7e5a8c2a4d554c523bc33f39c294a0ec81e63f488453555b105819b276b8f4c9947b17ca20a803b08e8c0bb5f13040c08ee19b17920a67038b19a9c17690960a47560305c2aa66d22ed6b3057dd81b8276d42d749498100bdc6ce2058ee17de3d8acc10828c80e24b63a972cc26e7869cc5"
 }
 ```
