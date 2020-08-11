@@ -33,6 +33,12 @@
 
 * `[DELETE]/api/user/delete/{username}`: 사용자 정보 삭제
 
+#
+
+* `[POST]/api/profile/upload/{profilepic}`: 버킷에 프로필 사진만 업로드
+
+* `[GET]/api/profile/get/{profilepic}`: 프로필 사진 파일 이름으로 버킷에서 이미지 불러오기
+
 
 # API목록
 
@@ -70,9 +76,11 @@ _ex. 사용자가 자신만의 프로필 사진을 선택했을 경우 -> "profi
    "userID":"profile",
    "username":"profileHJ",
    "password":"pwd",
-   "profilepic":"cat"
+   "profilepic":"PROFILEcat134115536345"
 }
 ```
+
+**"profilepic"은 문자열 `"PROFILE" + 사용자가 선택한 파일 이름 + 사용자 접속 시간`의 형태로 POST해 주어야 함**
 
 결과:
 
@@ -85,17 +93,10 @@ _ex. 사용자가 자신만의 프로필 사진을 선택했을 경우 -> "profi
 }
 ```
 
-**"picpath"에서 GCS 버킷에 접근 가능한 url 리턴**
+**"picpath"에서 GCS 버킷에 접근 가능한 url 리턴(!!!!프로필 이미지는 이미 버킷에 올라가 있으므로 무시!!!!)** 
 
-> `[PUT]{/api/video/createURL에서 받은 URL}`
 
-> postman에서 확인할 경우: [PUT] 및 URL 입력 후 body -> binary 선택 및 원하는 동영상 파일 선택 -> send
-
-> response status가 200OK이면 버킷에 업로드 완료
-
-이후 위와 같이 버킷에 프로필 사진 업로드
-
-_ex. 사용자가 프로필 사진을 선택하지 않았을 경우 -> "profilepic"에 "defaultProfile.jpeg" POST
+_ex. 사용자가 프로필 사진을 선택하지 않았을 경우 -> "profilepic"에 "defaultProfile.jpeg" POST_
 
 > 사용자가 기본 프로필 사진을 선택하여 profilepic에 다른 파일 이름을 입력하지 않았더라도 서버에 보내는 POST 요청에는 "profilepic":"defaultProfile.jpeg"이 포함되어 있어야 함.(profilepic 없이 POST 요청 X) 
 
@@ -119,11 +120,36 @@ _ex. 사용자가 프로필 사진을 선택하지 않았을 경우 -> "profilep
 }
 ```
 
-**"picpath"에 주소가 반환되지만 기본 프로필 사진은 이미 버킷에 업로드되어 있으므로 사용할 필요 없음**
+**"picpath"에 주소가 반환되지만 기본 프로필 사진은 이미 버킷에 업로드되어 있으므로 사용할 필요 없음(!!!이미 버킷에 이미지가 올라가 있으므로 무시!!!)**
 
 #
 
 
+* **프로필 사진 GCS 버킷에 업로드**
+
+`[POST]/api/profile/upload/{profilepic}`
+
+**{profilepic}은 문자열 `"PROFILE" + 사용자가 선택한 파일 이름 + 사용자 접속 시간`의 형태로 POST해 주어야 함**
+
+GCS 버킷 접속 url String 형태로 리턴
+
+> `[PUT]{/api/profile/upload/{profilepic}에서 받은 url}`
+
+> postman에서 확인할 경우: [PUT] 및 URL 입력 후 body -> binary 선택 및 원하는 동영상 파일 선택 -> send
+
+> response status가 200OK이면 버킷에 업로드 완료
+
+이후 위와 같이 버킷에 프로필 사진 업로드
+
+#
+
+* **버킷에 업로드한 프로필 사진 불러오기**
+
+`[GET]/api/profile/get/{profilepic}`
+
+`[POST]/api/profile/upload/{profilepic}`에서 POST한 프로필 사진 이름으로 버킷에서 이미지 불러옴
+
+이미지 접근 url을 String 형태로 리턴
 
 
 * **로그인**
