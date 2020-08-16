@@ -42,17 +42,17 @@
 
 # API목록
 
-* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#user)
+* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#user)
 
-* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#video)
+* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#video)
 
-* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#videolist재생목록)
+* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#videolist재생목록)
 
-* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#search검색)
+* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#search검색)
 
-* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#좋아요싫어요)
+* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#좋아요싫어요)
 
-* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.11-%EC%88%98%EC%A0%95)#comments)
+* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#comments)
 
 
 # USER
@@ -1044,7 +1044,16 @@ ex. /api/video/list/like/1/75/hj
 
 해당 동영상을 이미 dislike한 이력이 있을 경우, dislike를 취소하고 like하도록 함
 
-좋아요 한 videoID와 username 리턴
+해당 동영상의 총 좋아요, 싫어요 수 리턴
+
+ex.`/api/like/video/78/noprofile`
+
+```
+[
+    3,
+    0
+]
+```
 
 **<좋아요 취소>**
 
@@ -1052,7 +1061,7 @@ ex. /api/video/list/like/1/75/hj
 
 각 사용자별 동영상 좋아요 취소
 
-올바르게 취소된다면 "like reverted" 리턴
+올바르게 취소된다면 해당 동영상의 총 좋아요, 싫어요 수 리턴
 
 **<싫어요>**
 
@@ -1062,7 +1071,7 @@ ex. /api/video/list/like/1/75/hj
 
 해당 동영상을 이미 like한 이력이 있을 경우, like를 취소하고 dislike 하도록 함
 
-싫어요 한 videoID와 username 리턴
+해당 동영상의 총 좋아요, 싫어요 수 리턴
 
 **<싫어요 취소>**
 
@@ -1070,7 +1079,7 @@ ex. /api/video/list/like/1/75/hj
 
 각 사용자별 동영상 싫어요 취소
 
-올바르게 취소된다면 "dislike reverted" 리턴
+올바르게 취소된다면 해당 동영상의 총 좋아요, 싫어요 수 리턴
 
 #
 
@@ -1082,13 +1091,13 @@ ex. /api/video/list/like/1/75/hj
 
 해당 재생목록을 이미 dislike한 이력이 있을 경우, dislike를 취소하고 like하도록 함
 
-좋아요 한 listID와 username 리턴
+해당 재생목록의 총 좋아요, 싫어요 수 리턴
 
 * **<좋아요 취소>**
 
 `[DELETE]/api/video/list/revert/like/{listID}/{username}`
 
-올바르게 취소되면 "like reverted" 리턴
+올바르게 취소되면 해당 재생목록의 총 좋아요, 싫어요 수 리턴
 
 * **<싫어요>**
 
@@ -1096,13 +1105,13 @@ ex. /api/video/list/like/1/75/hj
 
 해당 재생목록을 이미 like한 이력이 있을 경우, like를 취소하고 dislike하도록 함
 
-싫어요 한 listID와 username 리턴
+해당 재생목록의 총 좋아요, 싫어요 수 리턴
 
 * **<싫어요 취소>**
 
 `[DELETE]/api/video/list/revert/dislike/{listID}/{username}`
 
-올바르게 취소되면 "dislike reverted" 리턴
+올바르게 취소되면 해당 재생목록의 총 좋아요, 싫어요 수 리턴
 
 #
 
