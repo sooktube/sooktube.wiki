@@ -1,5 +1,8 @@
 # 수정/추가된 API
 
+#
+* `[DELETE]/api/video/list/delete/video/{username}/{listID}/{videoID}`: 재생목록 생성자가 재생목록에 포함된 동영상 삭제
+
 ## 2020.08.09 기준, ctrl+F로 명세서 내에서 검색하면 자세한 설명 확인 가능
 
 * `[GET]/api/video/list/by/username/{username}`: username별 재생목록 불러오기
@@ -42,17 +45,17 @@
 
 # API목록
 
-* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#user)
+* [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.19-%EC%88%98%EC%A0%95)#user)
 
-* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#video)
+* [동영상](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.19-%EC%88%98%EC%A0%95)#video)
 
-* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#videolist재생목록)
+* [재생목록](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.19-%EC%88%98%EC%A0%95)#videolist재생목록)
 
-* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#search검색)
+* [검색](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.19-%EC%88%98%EC%A0%95)#search검색)
 
-* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#좋아요싫어요)
+* [좋아요/싫어요](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.19-%EC%88%98%EC%A0%95)#좋아요싫어요)
 
-* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.16-%EC%88%98%EC%A0%95)#comments)
+* [댓글](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.19-%EC%88%98%EC%A0%95)#comments)
 
 
 # USER
@@ -794,13 +797,25 @@ isPublic:0
 #
 
 
-* **재생목록 삭제**
+* **재생목록 삭제(재생목록 전체 삭제)**
 
 `[DELETE]/api/video/list/delete/{listID}`
 
 삭제 완료 시 String 타입의 "deleted" 리턴
 
 #
+
+* **재생목록 내 동영상 삭제(재생목록 생성자만 가능)**
+
+`[DELETE]/api/video/list/delete/video/{username}/{listID}/{videoID}`
+
+재생목록 생성자의 username 확인 후 재생목록 내 동영상(`videoID`) 삭제. 실제 영상은 삭제되지 않고 해당 재생목록에서만 영상이 제외됨.
+
+삭제 후 현재 남아있는 재생목록 내 영상 정보를 `[GET]/api/video/list/desc/URL/{listID}/{username}` 의 결과와 같이 리턴
+
+#
+
+
 
 
 
