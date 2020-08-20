@@ -8,7 +8,9 @@
 
 * **클라이언트(채팅방)로 채팅 내용 리턴값 전송**
 
-`/topic/videoID`
+`/topic/videoID/{videoID}`
+
+각 {videoID}에 따른 영상별 채팅방으로 채팅 내용 전송
 
 * **채팅 내용 구성**
 
