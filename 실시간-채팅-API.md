@@ -1,0 +1,12 @@
+## 실시간 채팅
+
+# 채팅 endpoint: `/webSocket`
+
+* **사용자로부터 socket 메세지 받기**
+
+`/chat`
+
+* **클라이언트(채팅방)로 채팅 내용 리턴값 전송**
+
+`/topic/videoID`
+
