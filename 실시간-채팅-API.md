@@ -14,9 +14,9 @@
 
 * **채팅 내용 구성**
 
-* username(String): 사용자 닉네임
+   >  username(String): 사용자 닉네임
 
-* videoChat(String): 채팅 내용
+   > videoChat(String): 채팅 내용
 
-* date: 채팅을 보낸 시각
+   > date: 채팅을 보낸 시각
 
