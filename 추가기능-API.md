@@ -4,9 +4,9 @@
 
 [영상 추천](https://github.com/Sooktube/Sooktube/wiki/%EC%B6%94%EA%B0%80%EA%B8%B0%EB%8A%A5-API#%EC%98%81%EC%83%81-%EC%B6%94%EC%B2%9C)
 
-[영상댓글 및 대댓글](https://github.com/Sooktube/Sooktube/wiki/%EC%B6%94%EA%B0%80%EA%B8%B0%EB%8A%A5-API#영상댓글)
+[영상댓글 및 대댓글](https://github.com/Sooktube/Sooktube/wiki/%EC%B6%94%EA%B0%80%EA%B8%B0%EB%8A%A5-API#영상-댓글)
 
-[재생목록 댓글 및 대댓글](https://github.com/Sooktube/Sooktube/wiki/%EC%B6%94%EA%B0%80%EA%B8%B0%EB%8A%A5-API#재생목록댓글)
+[재생목록 댓글 및 대댓글](https://github.com/Sooktube/Sooktube/wiki/%EC%B6%94%EA%B0%80%EA%B8%B0%EB%8A%A5-API#%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%8C%93%EA%B8%80)
 
 # 영상 추천
 
