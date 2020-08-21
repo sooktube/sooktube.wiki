@@ -6,33 +6,34 @@
 
 `[GET]/api/video/inlist/{videoID}`
 
-동영상이 재생목록에 추가되어 있는 영상이라면 해당 재생목록의 다른 영상(추천+비추천 수가 5 이상인 영상) 리턴, 어떠한 재생목록에도 추가되어 있지 않은 영상이라면 null 리턴
+동영상이 재생목록에 추가되어 있는 영상임과 동시에 추천+비추천 수가 5 이상인 영상이라면 해당 재생목록의 다른 영상(추천+비추천 수가 5 이상인 영상) 리턴, 어떠한 재생목록에도 추가되어 있지 않은 영상이거나 재생목록에 추가되어 있지만 충분한 추천수를 받지 못해 가영상 상태로 남아 있는 영상이라면 null 리턴
 
 ```json
 [
     {
-        "videoID": 78,
-        "videoTitle": "rrrrrtest",
-        "videoDesc": "this is a test",
-        "videoDate": "2020-08-06T07:05:39.000+0000",
-        "username": "test123",
-        "uploadFileName": "test1231596687350921",
-        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
-        "listID": 1,
-        "listName": "test"
+        "videoID": 88,
+        "videoTitle": "Cute Puppy",
+        "videoDesc": "Bichon Frise.. i love dog..",
+        "videoDate": "2020-08-07T22:38:19.000+0000",
+        "username": "hye",
+        "uploadFileName": "hye1596839378134",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot.com...",
+        "listID": 14,
+        "listName": "Harry Potter",
+        "listDesc": "love harry potter .. wanna go to hogwarts"
     },
     {
-        "videoID": 79,
-        "videoTitle": "Eiffel Tower in Paris",
-        "videoDesc": "love paris",
-        "videoDate": "2020-08-04T05:52:29.000+0000",
+        "videoID": 89,
+        "videoTitle": "Brown Poodle",
+        "videoDesc": "give me some food..",
+        "videoDate": "2020-08-07T22:40:08.000+0000",
         "username": "hye",
-        "uploadFileName": "hye1596520328116",
-        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
-        "listID": 3,
-        "listName": "test"
-    },
-...
+        "uploadFileName": "hye1596839933439",
+        "videoPath": "https://storage.googleapis.com/soktube.appspot....",
+        "listID": 14,
+        "listName": "Harry Potter",
+        "listDesc": "love harry potter .. wanna go to hogwarts"
+    }
 ]
 ```
 
