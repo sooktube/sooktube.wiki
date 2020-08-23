@@ -8,6 +8,8 @@
 
 [재생목록 댓글 및 대댓글](https://github.com/Sooktube/Sooktube/wiki/%EC%B6%94%EA%B0%80%EA%B8%B0%EB%8A%A5-API#%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%8C%93%EA%B8%80)
 
+[재생목록 복사](https://github.com/Sooktube/Sooktube/wiki/%EC%B6%94%EA%B0%80%EA%B8%B0%EB%8A%A5-API#재생목록-복사)
+
 # 영상 추천
 
 * **동영상이 어떤 재생목록에 추가되어 있을 경우**
@@ -380,6 +382,62 @@ listID가 2인 재생목록에 있는 댓글을 모두 조회(사용자의 프�
 > **"seq"가 1이고 parent가 0인 댓글: 일반 댓글**
 
 > **"parent"가 0이 아니고 "seq"가 2, 3, 4..등인 댓글: commentID가 parent값과 같은 댓글에 달린 대댓글**
+
+#
+
+# 재생목록 복사
+
+### **변경된 [DB설계서](https://github.com/Sooktube/Sooktube/wiki/DB%EC%84%A4%EA%B3%84%EC%84%9C)의 `listInfo` 테이블 참조**
+
+* **기존 재생목록의 모든 동영상을 복사한 새로운 재생목록 만들기**
+
+2가지 API 필요
+
+### **1. 복사된 재생목록의 이름, 설명, 썸네일 등 설정하기**
+
+* `[POST]/api/video/list/copy/newcopy`
+
+```json
+listName:복사 테스트
+listDesc:재생목록 복사 
+thumbnail:test1231596689656838
+username:hj
+```
+
+과 같이 재생목록 정보 POST. isPublic과 copied 컬럼은 자동으로 DB에 삽입됨. (복사된 재생목록은 공유 불가능하므로 `isPublic:0`, 복사된 재생목록임을 나타내기 위해 `copied:1`)
+
+```json
+{
+    "listID": 23,
+    "listName": "복사 테스트",
+    "listDesc": "재생목록 복사 ",
+    "isPublic": 0,
+    "thumbnail": "test1231596689656838",
+    "username": "hj",
+    "copied": 1
+}
+```
+
+생성된 재생목록 정보 결과가 리턴됨
+
+### **2. 새로 복사한 재생목록에 기존 재생목록의 영상(listID-videoID) 복사**
+
+* `[POST]/api/video/list/copy/{copyFrom}/{copyTo}`
+
+`{copyFrom}`: 사용자가 복사하겠다고 선택한 재생목록의 `listID`
+
+`{copyTo}`: 사용자가 복사를 위해 새로 생성한 재생목록의 `listID`
+
+**ex. 사용자가 `listID`가 3인 재생목록 내의 영상들을 3을 복사한 새로운 재생목록(`listID`가 23)에 복사하려면**
+
+=> `/api/video/list/copy/3/23` 호출
+
+
+
+
+
+
+
 
 
 
