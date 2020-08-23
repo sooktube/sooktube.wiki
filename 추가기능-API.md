@@ -432,6 +432,19 @@ username:hj
 
 => `/api/video/list/copy/3/23` 호출
 
+#
+
+* **원본 재생목록의 `listID` 가져오기**
+
+`[GET]/api/video/copy/isCopiedFrom/{listID}`
+
+현재 복사된 재생목록(`"copied":1`인 재생목록)의 원본 재생목록 `listID` 리턴
+
+ex. `/api/video/list/copy/3/23`으로 만들어진 재생목록인 `listID:23`의 원본 재생목록 확인을 위해
+
+`/api/video/copy/isCopiedFrom/23` 호출 => integer 형태의 3 리턴
+
+
 
 
 
