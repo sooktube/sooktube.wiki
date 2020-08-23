@@ -424,7 +424,7 @@ username:hj
 
 * `[POST]/api/video/list/copy/{copyFrom}/{copyTo}`
 
-`{copyFrom}`: 사용자가 복사하겠다고 선택한 재생목록의 `listID`
+`{copyFrom}`: 사용자가 복사하겠다고 선택한 재생목록의 `listID`(원본 재생목록)
 
 `{copyTo}`: 사용자가 복사를 위해 새로 생성한 재생목록의 `listID`
 
