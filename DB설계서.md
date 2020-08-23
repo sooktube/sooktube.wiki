@@ -43,6 +43,7 @@
    * isPublic: 다른 사람의 수정 여부 기능 결정. 0이면 수정 불가(최초 생성 후 수정 불가), 1이면 다른 사용자들이 수정 가능 `booblean default 0`
    * thumbnail: 썸네일 파일 이름
    * username: 재생목록 최초 생성자 username 
+   * copied: 재생목록 복사 여부(해당 재생목록이 복사된 재생목록이면 1, 원본 재생목록이면 0)
 
 - **listLike**(재생목록 좋아요 테이블):
    * listID: 재생목록 아이디(**FK**) `references videoList(listID)`(**PK**)
