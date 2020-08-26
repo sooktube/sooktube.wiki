@@ -1,48 +1,3 @@
-# 수정/추가된 API
-
-#
-* `[DELETE]/api/video/list/delete/video/{username}/{listID}/{videoID}`: 재생목록 생성자가 재생목록에 포함된 동영상 삭제
-
-## 2020.08.09 기준, ctrl+F로 명세서 내에서 검색하면 자세한 설명 확인 가능
-
-* `[GET]/api/video/list/by/username/{username}`: username별 재생목록 불러오기
-
-* `[PUT]/api/video/list/update/{listID}` :재생목록 내용(이름, 제목 등) 수정
-
-* `[DELETE]/api/video/list/delete/{listID}`: 재생목록 삭제
-
-* `[GET]/api/liked/video/byUsername/{username}`: username이 좋아요한 영상 목록
-
-* `[GET]/api/disliked/video/byUsername/{username}`: username이 싫어요한 영상 목록
-
-* `[GET]/api/liked/list/byUser/{username}`: username이 좋아요한 재생목록 목록
-
-* `[GET]/api/disliked/list/byUser/{username}`: username이 싫어요한 재생목록 목록
-
-* `[GET]/api/video/list/recommended/byUser/{username}`: username이 추천한 재생목록 내 영상 목록(해당 재생목록 정보 포함)
-
-* `[GET]/api/video/desc/url/user/{username}`: username별 영상 URL 및 영상 정보 불러오기
-
-
-#
-
-* `[POST]/api/register/local`: 프로필 사진 포함한 회원가입
-
-* `[GET]/api/user/profile/picture/{username}`: 사용자 프로필 사진 url 불러오기
-
-* `[GET]/api/user/info/{username}`: 사용자 정보 불러오기
-
-* `[PUT]/api/user/update/info/{userID}`: 사용자 정보 수정
-
-* `[DELETE]/api/user/delete/{username}`: 사용자 정보 삭제
-
-#
-
-* `[POST]/api/profile/upload/{profilepic}`: 버킷에 프로필 사진만 업로드
-
-* `[GET]/api/profile/get/{profilepic}`: 프로필 사진 파일 이름으로 버킷에서 이미지 불러오기
-
-
 # API목록
 
 * [사용자](https://github.com/Sooktube/Sooktube/wiki/REST-API-%EB%AA%85%EC%84%B8%EC%84%9C(2020.08.19-%EC%88%98%EC%A0%95)#user)
@@ -419,7 +374,10 @@ _"listID", "recommended", "disrecommended", "recCount", "disrecCount"는 null으
 
 * **username별 영상 URL 및 영상 정보 불러오기**
 
-`[GET]/api/video/desc/url/user/{username}`
+`[GET]/api/video/desc/url/user/{username}/{orderBy}?limit={limit}&offset={offset}`
+
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#username%EB%B3%84-%EC%98%81%EC%83%81-url-%EB%B0%8F-%EC%98%81%EC%83%81-%EC%A0%95%EB%B3%B4-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0)
 
 각 username에 대한 영상 접근 URL 및 영상 정보를 리턴
 
@@ -505,7 +463,9 @@ DB에 저장되어 있는 uploadFileName에 대한 영상 세부정보 삭제 �
 
 * **모든 재생목록 표시(_DB에 저장되어 있는 정보[제목, 설명 등]만 표시 및 사용자 좋아요/싫어요 여부 표시_)**
 
-`[GET]/api/video/list/{username}`
+`[GET]/api/video/list/{username}/{orderBy}?limit={limit}&offset={offset}`
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#%EB%AA%A8%EB%93%A0-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%ED%91%9C%EC%8B%9Cdb%EC%97%90-%EC%A0%80%EC%9E%A5%EB%90%98%EC%96%B4-%EC%9E%88%EB%8A%94-%EC%A0%95%EB%B3%B4%EC%A0%9C%EB%AA%A9-%EC%84%A4%EB%AA%85-%EB%93%B1%EB%A7%8C-%ED%91%9C%EC%8B%9C-%EB%B0%8F-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A2%8B%EC%95%84%EC%9A%94%EC%8B%AB%EC%96%B4%EC%9A%94-%EC%97%AC%EB%B6%80-%ED%91%9C%EC%8B%9C)
 
 ```json
 [
@@ -586,7 +546,9 @@ _**"like", "dislike": 사용자({username})이 해당 영상({videoID})에 대�
 
 * **username별 재생목록 불러오기(해당 사용자가 생성한 재생목록)**
 
-`[GET]/api/video/list/by/username/{username}`
+`[GET]/api/video/list/by/username/{username}/{orderBy}?limit={limit}&offset={offset}`
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#username%EB%B3%84-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0%ED%95%B4%EB%8B%B9-%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%80-%EC%83%9D%EC%84%B1%ED%95%9C-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D)
 
 ```json
 [
@@ -614,7 +576,9 @@ _**"like", "dislike": 사용자({username})이 해당 영상({videoID})에 대�
 
 * **각 재생목록에 저장되어 있는 "모든" 동영상 접근 URL 목록 및 영상(이름, 설명, 생성날짜 등)**
 
-`[GET]/api/video/list/desc/URL/{listID}/{username}`
+`[GET]/api/video/list/desc/URL/{listID}/{username}/{orderBy}?limit={limit}&offset={offset}`
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#%EA%B0%81-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D%EC%97%90-%EC%A0%80%EC%9E%A5%EB%90%98%EC%96%B4-%EC%9E%88%EB%8A%94-%EB%AA%A8%EB%93%A0-%EB%8F%99%EC%98%81%EC%83%81-%EC%A0%91%EA%B7%BC-url-%EB%AA%A9%EB%A1%9D-%EB%B0%8F-%EC%98%81%EC%83%81%EC%9D%B4%EB%A6%84-%EC%84%A4%EB%AA%85-%EC%83%9D%EC%84%B1%EB%82%A0%EC%A7%9C-%EB%93%B1)
 
 listID는 재생목록 ID -> 각 재생목록에 대한 동영상들의 URL을 List 형태로 한 번에 리턴
 
@@ -652,7 +616,10 @@ _**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추�
 
 * **재생목록 내 동영상 중 좋아요+싫어요 수가 5 "이상"인 동영상 정보 및 URL**
 
-`[GET]/api/video/list/desc/URL/GTEQ/5/{listID}/{username}`
+`[GET]/api/video/list/desc/URL/GTEQ/5/{listID}/{username}/{orderBy}?limit={limit}&offset={offset}`
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%82%B4-%EB%8F%99%EC%98%81%EC%83%81-%EC%A4%91-%EC%A2%8B%EC%95%84%EC%9A%94%EC%8B%AB%EC%96%B4%EC%9A%94-%EC%88%98%EA%B0%80-5-%EC%9D%B4%EC%83%81%EC%9D%B8-%EB%8F%99%EC%98%81%EC%83%81-%EC%A0%95%EB%B3%B4-%EB%B0%8F-url)
+
 
 각 재생목록에 대한 동영상들의 URL 및 영상 정보(이름, 생성날짜, 생성자 등)를 List 형태로 한 번에 리턴
 
@@ -666,7 +633,9 @@ _**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추�
 
 * **재생목록 내 동영상 중 좋아요+싫어요 수가 "0 이상 5 미만"인 동영상 정보 및 URL**
 
-`[GET]/api/video/list/desc/URL/GTEQ/0/LT/5/{listID}/{username}`
+`[GET]/api/video/list/desc/URL/GTEQ/0/LT/5/{listID}/{username}/{orderBy}?limit={limit}&offset={offset}`
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%82%B4-%EB%8F%99%EC%98%81%EC%83%81-%EC%A4%91-%EC%A2%8B%EC%95%84%EC%9A%94%EC%8B%AB%EC%96%B4%EC%9A%94-%EC%88%98%EA%B0%80-0-%EC%9D%B4%EC%83%81-5-%EB%AF%B8%EB%A7%8C%EC%9D%B8-%EB%8F%99%EC%98%81%EC%83%81-%EC%A0%95%EB%B3%B4-%EB%B0%8F-url)
 
 각 재생목록에 대한 동영상들의 URL 및 영상 정보(이름, 생성날짜, 생성자 등)를 List 형태로 한 번에 리턴
 
@@ -825,98 +794,18 @@ isPublic:0
 
 * **videoTitle별 검색(모든 영상의 정보가 있는 VIDEO테이블에서 검색. 재생목록에 추가되어 있지 않은 영상들도 검색 가능)**
 
-`[GET]/api/video/search/title/{videoTitle}/listID/{listID}/user/{username}`
+`[GET]/api/video/search/title/{videoTitle}/listID/{listID}/user/{username}/{orderBy}?limit={limit}&offset={offset}`
 
-모든 영상 제목 중 사용자가 입력한 검색값을 가지고 있는 영상 정보 및 추천/비추천 정보(재생목록에 이미 추가되어 있는 영상일 경우에만) 모두 리턴
-
-
-### "inVideoList": 해당 영상({videoID})이 현재 재생목록({listID}) 안에 이미 존재한다면 1, 존재하지 않는다면 0
-
-#
-
-ex. 재생목록에 이미 추가되어 있는 영상을 검색할 경우: `/api/video/search/title/물/listID/1/user/hj`
-
-```json
-[
-    {
-        "videoID": 86,
-        "videoTitle": "물",
-        "videoDesc": "물물",
-        "videoDate": "2020-08-06T04:16:28.000+0000",
-        "username": "test123",
-        "uploadFileName": "test1231596687379064",
-        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
-        "listID": 1,
-        "like": 2,
-        "dislike": 1,
-        "recommended": 1,
-        "disrecommended": 0,
-        "recCount": 2,
-        "disrecCount": -3,
-        "inVideoList": 1
-    }
-]
-```
-
-"username": 영상 업로더, "videoPath": 영상 url
-
-_**"listID": "inVideoList"가 1이므로 현재 검색하고 있는 화면에서의 listID = 검색된 영상이 이미 추가되어 있는 재생목록의 listID**_
-
-_**"like", "dislike": 해당 영상의 전체 like, dislike 개수**_
-
-_**"recommended", "disrecommended": 검색한 현재 사용자({username})가 재생목록({listID=1}) 내에 있는 해당 영상({videoID=86})을 이미 추천했는지 비추천했는지 여부. 추천했다면 "recommended":1, "disrecommended":0 / 비추천했다면 "recommended":0, "disrecommended":-1 / 추천 or 비추천 하지 않았다면 모두 0**_
-
-_**"recCount", "disrecCount": 해당 영상의 전체 추천, 비추천 개수**_
-
-_**"inVideoList**: 이미 재생목록에 추가되어 있는 영상을 검색하였으므로 1 리턴_
-
-#
-
-ex. 현재 재생목록({listID})에 추가되어 있지 않지만 웹페이지에 업로드되어 있는 영상을 검색할 경우: `/api/video/search/title/eiffel/listID/1/user/hj`
-
-```json
-[
-    {
-        "videoID": 79,
-        "videoTitle": "Eiffel Tower in Paris",
-        "videoDesc": "love paris",
-        "videoDate": "2020-08-04T05:52:29.000+0000",
-        "username": "hye",
-        "uploadFileName": "hye1596520328116",
-        "videoPath": "https://storage.googleapis.com/soktube.appspot.com/...",
-        "listID": 0,
-        "like": 1,
-        "dislike": 0,
-        "recommended": 0,
-        "disrecommended": 0,
-        "recCount": 0,
-        "disrecCount": 0,
-        "inVideoList": 0
-    }
-]
-```
-
-"username": 영상 업로더, "videoPath": 영상 url
-
-_**"listID": 현재 화면의 재생목록({listID})에 추가되어 있지 않은 영상이므로 0 리턴**_
-
-_**"like", "dislike": 해당 영상의 전체 like, dislike 개수**_
-
-_**"recommended", "disrecommended", "recCount", "disrecCount": 현재 재생목록에 추가되어 있지 않은 영상이므로 모두 0 리턴**_
-
-_**"inVideoList: 현재 재생목록에 추가되어 있지 않은 영상이므로 0 리턴**_
-
-
-> "inVideoList" 값이 0: 해당 영상을 재생목록에 새로 "추가" 하여야 하므로 `[POST]/api/video/list/newList` API 사용
-
-> "inVideoList" 값이 1: 이미 재생목록에 존재하는 영상이므로 재생목록에 새롭게 추가 불가능. 따라서 해당 영상을 재생목록에서 새롭게 "추천" 하여야 하므로 `[POST]/api/video/list/like/{listID}/{videoID}/{username}` API 사용
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#videotitle%EB%B3%84-%EA%B2%80%EC%83%89%EB%AA%A8%EB%93%A0-%EC%98%81%EC%83%81%EC%9D%98-%EC%A0%95%EB%B3%B4%EA%B0%80-%EC%9E%88%EB%8A%94-video%ED%85%8C%EC%9D%B4%EB%B8%94%EC%97%90%EC%84%9C-%EA%B2%80%EC%83%89-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D%EC%97%90-%EC%B6%94%EA%B0%80%EB%90%98%EC%96%B4-%EC%9E%88%EC%A7%80-%EC%95%8A%EC%9D%80-%EC%98%81%EC%83%81%EB%93%A4%EB%8F%84-%EA%B2%80%EC%83%89-%EA%B0%80%EB%8A%A5)
 
 
 #
 
 * **재생목록 제목 검색**
 
-`[GET]/api/video/list/search/name/{listName}`
+`[GET]/api/video/list/search/name/{listName}/{orderBy}?limit={limit}&offset={offset}`
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EC%A0%9C%EB%AA%A9-%EA%B2%80%EC%83%89)
 
 모든 재생목록 이름(제목) 중 사용자가 입력한 검색값을 가지고 있는 재생목록 리턴(재생목록 정보 & 썸네일 url만 리턴)
 
