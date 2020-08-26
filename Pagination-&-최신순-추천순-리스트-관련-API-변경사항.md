@@ -43,13 +43,11 @@ ex.`/api/video/desc/url/user/hj/like?limit=2&offset=0` : username이 hj인 사�
 
 ## **모든 재생목록 표시(_DB에 저장되어 있는 정보[제목, 설명 등]만 표시 및 사용자 좋아요/싫어요 여부 표시_)**
 
-`[GET]/api/video/list/{username}/{orderBy}?limit={limit}&offset={offset}`
+`[GET]/api/video/list/{orderBy}?limit={limit}&offset={offset}`
 
 **"videoID", "uploadFileName"은 null이라 간주. username은 재생목록 최초 생성자의 username. url은 각 재생목록 썸네일 이미지 url**
 
-_**"like", "dislike": 사용자({username})이 해당 영상({videoID})에 대해 좋아요 / 싫어요 표시를 하였는지 여부**_
-
-> 좋아요 했을 경우 like:1 / dislike:0, 싫어요 했을 경우 like:0 / dislike:-1, 모두 하지 않았을 경우 0
+_**"like", "dislike": 해당 재생목록의 전체 좋아요/싫어요 수**_
 
 #
 
