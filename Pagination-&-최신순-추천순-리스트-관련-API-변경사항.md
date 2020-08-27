@@ -51,13 +51,13 @@ _**"like", "dislike": 해당 재생목록의 전체 좋아요/싫어요 수**_
 
 #
 
-ex.`/api/video/list/hj/newest` : username이 hj인 사용자의 재생목록 좋아요/싫어요 여부 및 재생목록 정보를 최신순으로 **"모두"** 조회
+ex.`/api/video/list/hj/newest` : username이 hj인 사용자의 재생목록 좋아요/싫어요 개수 및 재생목록 정보를 최신순으로 **"모두"** 조회
 
-ex.`/api/video/list/hj/like?limit=2&offset=0` : username이 hj인 사용자의 재생목록 좋아요/싫어요 여부 및 재생목록 정보를 최신순으로 처음(`offset=0`)부터 2행(2개) 조회
+ex.`/api/video/list/hj/like?limit=2&offset=0` : username이 hj인 사용자의 재생목록 좋아요/싫어요 개수 및 재생목록 정보를 최신순으로 처음(`offset=0`)부터 2행(2개) 조회
 
-ex.`/api/video/list/hj/like` : username이 hj인 사용자의 재생목록 좋아요/싫어요 여부 및 재생목록 정보를 재생목록 좋아요 순으로 **"모두"** 조회
+ex.`/api/video/list/hj/like` : username이 hj인 사용자의 재생목록 좋아요/싫어요 개수 및 재생목록 정보를 재생목록 좋아요 순으로 **"모두"** 조회
 
-ex.`/api/video/list/hj/like?limit=2&offset=0` : username이 hj인 사용자의 재생목록 좋아요/싫어요 여부 및 재생목록 정보를 재생목록 좋아요 순으로 처음(`offset=0`)부터 2행(2개) 조회
+ex.`/api/video/list/hj/like?limit=2&offset=0` : username이 hj인 사용자의 재생목록 좋아요/싫어요 개수 및 재생목록 정보를 재생목록 좋아요 순으로 처음(`offset=0`)부터 2행(2개) 조회
 
 #
 
