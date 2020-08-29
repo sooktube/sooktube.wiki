@@ -27,6 +27,56 @@
 
 **"like", "dislike": 해당 영상의 총 좋아요/싫어요 수**
 
+**리턴된 object의 가장 첫 번째 index에서 총 리턴값 개수(total) 알려줌**
+
+ex.`/api/video/desc/url/user/test123/newest?limit=2&offset=1`
+
+> `test123` 사용자가 올린 영상을 최신순으로 조회, 조회된 영상(레코드) 중 두 번째 행(`offset=1`)부터 2개(`limit=2`) 조회했으므로 리턴되는 영상 정보 값은 2개이지만(`"videoID": 84` & `"videoID": 78`), `test123`이 업로드한 영상의 개수는 총 5개이므로 전체 리턴 object의 `[0]`번 index에는 `5`가 리턴됨. `5`는 `limit`, `offset` 값이 바뀌어도 변하지 않음.
+
+```json
+[
+    5,
+    [
+        {
+            "videoID": 84,
+            "videoTitle": "수정_비디오",
+            "videoDesc": "수정 ",
+            "videoDate": "2020-08-06T08:18:08.000+0000",
+            "username": "test123",
+            "uploadFileName": "test1231596687350921",
+            "videoPath": "https:...",
+            "listID": 0,
+            "like": 2,
+            "dislike": 0,
+            "recommended": 0,
+            "disrecommended": 0,
+            "recCount": 0,
+            "disrecCount": 0,
+            "inVideoList": 0
+        },
+        {
+            "videoID": 78,
+            "videoTitle": "rrrrrtest",
+            "videoDesc": "this is a test",
+            "videoDate": "2020-08-06T07:05:39.000+0000",
+            "username": "test123",
+            "uploadFileName": "test1231596687350921",
+            "videoPath": "https...",
+            "listID": 0,
+            "like": 4,
+            "dislike": 0,
+            "recommended": 0,
+            "disrecommended": 0,
+            "recCount": 0,
+            "disrecCount": 0,
+            "inVideoList": 0
+        }
+    ]
+]
+```
+
+
+
 
 #
 
@@ -70,6 +120,48 @@ ex.`/api/video/list/hj/like?limit=2&offset=0` : username이 hj인 사용자의 �
 **재생목록 자체의 정보만 불러오므로 "videoID", "uploadFileName"은 null로 간주**
 
 **"like", "dislike"는 해당 재생목록 자체의 전체 좋아요/싫어요 수, "url"은 재생목록 썸네일 이미지 url**
+
+**리턴된 object의 가장 첫 번째 index에서 총 리턴값 개수(total) 알려줌**
+
+ex.`/api/video/list/by/username/test123/like`
+
+> `test123` 사용자가 생성한 재생목록을 좋아요순으로 리턴. 이때, `18`은 사용자가 생성한 재생목록의 총 개수. **위의 API에 `limit`와 `offset`을 추가하여도 `18`이라는 숫자는 바뀌지 않음.**
+
+```json
+[
+    18,
+    [
+        {
+            "listID": 1,
+            "videoID": 0,
+            "listName": "test",
+            "listDesc": "test",
+            "username": "test123",
+            "isPublic": 0,
+            "thumbnail": "test1231596522745278",
+            "like": 3,
+            "dislike": 1,
+            "url": "https:...",
+            "uploadFileName": null,
+            "copied": 0
+        },
+        {
+            "listID": 44,
+            "videoID": 0,
+            "listName": "test",
+            "listDesc": "test",
+            "username": "test123",
+            "isPublic": 0,
+            "thumbnail": "test1231598633900869",
+            "like": 0,
+            "dislike": 0,
+            "url": "https:...",
+            "uploadFileName": null,
+            "copied": 0
+        },
+...]
+]
+```
 
 
 #
@@ -246,3 +338,37 @@ _**"like", "dislike"는 해당 사용자({username})이 영상 자체를 좋아�
 _**"recommended", "disrecommend" -> 사용자({username})이 재생목록 내에 있는 해당 영상(listID 1의 videoID 75)를 추천했는지 여부를 알려줌. 추천했을 경우 recommend: 1, 비추천했을 경우 disrecommend:-1, 모두 하지 않았을 경우 0**_
 
 _**"recCount", "disrecCount" -> 재생목록 내 해당 영상의 추천/비추천 개수 리턴**_
+
+#
+
+## **username이 좋아요한 영상 목록**
+
+`[GET]/api/liked/video/byUsername/{username}`
+
+`{username}`이 좋아요한 영상의 정보 리턴
+
+_**"listID", "recommended", "disrecommended", "recCount", "disrecCount", "inVideoList"는 null로 간주**_
+
+> "like", "dislike"는 해당 영상의 총 좋아요/싫어요 개수
+
+> "videoPath"는 해당 영상의 링크
+
+> "username"은 영상 업로더의 username
+
+위의 [username별 영상 URL 및 영상 정보 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%98%81%EC%83%81-url-%EB%B0%8F-%EC%98%81%EC%83%81-%EC%A0%95%EB%B3%B4-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0), [username별 재생목록 목록 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0%ED%95%B4%EB%8B%B9-%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%80-%EC%83%9D%EC%84%B1%ED%95%9C-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D) 와 같이 전체 데이터의 total을 리턴 object index `[0]`에서 확인 가능.
+
+## **username이 싫어요한 영상 목록**
+
+`[GET]/api/disliked/video/byUsername/{username}`
+
+{username}이 싫어요한 영상의 정보 리턴
+
+_**"listID", "recommended", "disrecommended", "recCount", "disrecCount", "inVideoList"는 null로 간주**_
+
+> "like", "dislike"는 해당 영상의 총 좋아요/싫어요 개수
+
+> "videoPath"는 해당 영상의 링크
+
+> "username"은 영상 업로더의 username
+
+위의 [username별 영상 URL 및 영상 정보 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%98%81%EC%83%81-url-%EB%B0%8F-%EC%98%81%EC%83%81-%EC%A0%95%EB%B3%B4-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0), [username별 재생목록 목록 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0%ED%95%B4%EB%8B%B9-%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%80-%EC%83%9D%EC%84%B1%ED%95%9C-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D) 와 같이 전체 데이터의 total을 리턴 object index `[0]`에서 확인 가능.
