@@ -1125,9 +1125,11 @@ _**"listID", "recommended", "disrecommended", "recCount", "disrecCount", "inVide
 #
 
 
-* username이 좋아요한 재생목록 목록
+* **username이 좋아요한 재생목록 목록**
 
 `[GET]/api/liked/list/byUser/{username}`
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#username%EC%9D%B4-%EC%A2%8B%EC%95%84%EC%9A%94%ED%95%9C-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%AA%A9%EB%A1%9D)
 
 {username}이 좋아요를 누른 재생목록의 정보 리턴
 
@@ -1178,6 +1180,8 @@ _**"videoID", "uploadFileName"은 null로 간주**_
 * **username이 싫어요한 재생목록 목록**
 
 `[GET]/api/disliked/list/byUser/{username}`
+
+[API 변경됨](https://github.com/Sooktube/Sooktube/wiki/Pagination-&-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD#username%EC%9D%B4-%EC%8B%AB%EC%96%B4%EC%9A%94%ED%95%9C-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%AA%A9%EB%A1%9D)
 
 _**"videoID", "uploadFileName"은 null로 간주**_
 
