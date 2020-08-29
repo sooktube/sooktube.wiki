@@ -372,3 +372,42 @@ _**"listID", "recommended", "disrecommended", "recCount", "disrecCount", "inVide
 > "username"은 영상 업로더의 username
 
 위의 [username별 영상 URL 및 영상 정보 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%98%81%EC%83%81-url-%EB%B0%8F-%EC%98%81%EC%83%81-%EC%A0%95%EB%B3%B4-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0), [username별 재생목록 목록 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0%ED%95%B4%EB%8B%B9-%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%80-%EC%83%9D%EC%84%B1%ED%95%9C-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D) 와 같이 전체 데이터의 total을 리턴 object index `[0]`에서 확인 가능.
+
+#
+
+## **username이 좋아요한 재생목록 목록**
+
+`[GET]/api/liked/list/byUser/{username}`
+
+{username}이 좋아요를 누른 재생목록의 정보 리턴
+
+_**"videoID", "uploadFileName"은 null로 간주**_
+
+> "like", "dislike"는 해당 재생목록의 총 좋아요/싫어요 개수
+
+> "url"는 해당 재생목록 썸네일 이미지 링크
+
+> "username"은 해당 재생목록 최초 생성자
+
+위의 [username별 영상 URL 및 영상 정보 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%98%81%EC%83%81-url-%EB%B0%8F-%EC%98%81%EC%83%81-%EC%A0%95%EB%B3%B4-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0), [username별 재생목록 목록 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0%ED%95%B4%EB%8B%B9-%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%80-%EC%83%9D%EC%84%B1%ED%95%9C-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D) 와 같이 전체 데이터의 total을 리턴 object index `[0]`에서 확인 가능.
+
+#
+
+
+
+## **username이 싫어요한 재생목록 목록**
+
+`[GET]/api/disliked/list/byUser/{username}`
+
+_**"videoID", "uploadFileName"은 null로 간주**_
+
+> "like", "dislike"는 해당 재생목록의 총 좋아요/싫어요 개수
+
+> "url"는 해당 재생목록 썸네일 이미지 링크
+
+> "username"은 해당 재생목록 최초 생성자
+
+위의 [username별 영상 URL 및 영상 정보 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%98%81%EC%83%81-url-%EB%B0%8F-%EC%98%81%EC%83%81-%EC%A0%95%EB%B3%B4-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0), [username별 재생목록 목록 불러오기](https://github.com/Sooktube/Sooktube/wiki/Pagination-%26-%EC%B5%9C%EC%8B%A0%EC%88%9C-%EC%B6%94%EC%B2%9C%EC%88%9C-%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EA%B4%80%EB%A0%A8-API-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD/#username%EB%B3%84-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D-%EB%B6%88%EB%9F%AC%EC%98%A4%EA%B8%B0%ED%95%B4%EB%8B%B9-%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%80-%EC%83%9D%EC%84%B1%ED%95%9C-%EC%9E%AC%EC%83%9D%EB%AA%A9%EB%A1%9D) 와 같이 전체 데이터의 total을 리턴 object index `[0]`에서 확인 가능.
+
+#
+
